@@ -119,5 +119,8 @@ document.addEventListener('click', e => { if (e.target.closest('#desk')) return;
 document.addEventListener('change', e => { if (e.target.closest('#desk')) return; const v = e.target.value, p = route.split('/'); ({ lg: () => { S.league = v; redraw(); }, mt: () => { S.metric = v; redraw(); }, vw: () => { S.view = v; redraw(); }, pl: () => { visit(`#/players/${enc(v)}`); }, cl: () => { visit(`#/compare/${enc(v)}`); }, ca: () => { visit(`#/compare/${enc($('cl').value)}/${enc(v)}/${enc($('cb').value)}`); }, cb: () => { visit(`#/compare/${enc($('cl').value)}/${enc($('ca').value)}/${enc(v)}`); } }[e.target.id] || (() => {}))(p); });
 let wait; document.addEventListener('input', e => { if (e.target.id !== 'q' || e.target.closest('#desk')) return; S.q = e.target.value; clearTimeout(wait); wait = setTimeout(() => { if (S.key?.startsWith('game|') && $('stats')) $('stats').innerHTML = statList(G); else redraw('q'); }, 180); });
 addEventListener('hashchange', () => { if (location.hash !== route) visit(location.hash); });
+F.whenLate(() => go(true));
+// Left open for half an hour or more: read the refreshed files again when it comes back into view.
+let read = Date.now(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && F.refreshes && Date.now() - read > 18e5) { read = Date.now(); F.forget(); go(true); } });
 $('foot').innerHTML = 'Every number is labeled OBSERVED, CALCULATED, ESTIMATED or UNKNOWN. A blank stays blank. No betting picks. <a href="#/status">Sources, tests and file times</a>.';
 go();

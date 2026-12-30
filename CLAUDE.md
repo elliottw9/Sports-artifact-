@@ -15,6 +15,7 @@ A dark, phone-first website that breaks down games, teams and players with real 
 | `pipeline/live/` | The unattended injury refresh, in Python. Reads public feeds only. `state.pkl.gz` and `slate.json` come from the full build. |
 | `.github/workflows/` | `refresh.yml` every half hour, `daily.yml` once a day, `tests.yml` on every push. |
 | `js/tests/` | Tests, `node:test` and `node:assert` only. |
+| `manifest.webmanifest`, `icon-*.png` | Let a phone add the site to its home screen. |
 | `data/` | `index.json`, `leagues/`, `games/`, `players/<league>/`, and `deep/` for the deeper views. |
 | `docs/` | `sources.md`, `proof.md`, `proof.json`, `changelog/`, a copy of `robots.txt`. |
 

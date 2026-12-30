@@ -1,0 +1,75 @@
+# All sports scouting desk
+
+A dark, phone-first website that breaks down games, teams and players with real data, shown math and a label on every number. Plain HTML and JavaScript. No framework, no bundler, no build step, nothing to install.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | The single page. Styles are inside it. |
+| `js/fetch.js` | Reads `data/`, once per file per visit. Loads only leagues in season. |
+| `js/math.js` | All arithmetic: seasons, "Vs their usual", expected values, totals, the solver, chances, number writing. |
+| `js/render.js` | Draws the pages. It does no math of its own. |
+| `js/deep.js`, `js/deep.css` | The deeper views: advantages, player and team detail, tactics, who is missing, game center, stat workbook, report, film notes, team library, new metrics, matchup board, player v player, audits. Loaded only when one is opened, into `<section id="desk">`. Written by the engine's merge step, so change them there. |
+| `js/pipeline/` | Node scripts that refresh `data/`. |
+| `js/tests/` | Tests, `node:test` and `node:assert` only. |
+| `data/` | `index.json`, `leagues/`, `games/`, `players/<league>/`, and `deep/` for the deeper views. |
+| `docs/` | `sources.md`, `proof.md`, `proof.json`, `changelog/`, a copy of `robots.txt`. |
+
+## Run it
+
+```
+python3 -m http.server 8000        # or: npx serve
+node --test js/tests/              # everything
+node --test js/tests/math.test.js  # the math only
+```
+
+Node 22 or later.
+
+## Refresh the data
+
+```
+node js/pipeline/open-matchday.mjs   # smaller soccer leagues: schedules, averages, matchup effects, forecasts
+node js/pipeline/scores.mjs          # start times, scores and finals, today, tomorrow and two days back
+node --test js/tests/                # always, before a push
+```
+
+- Run `open-matchday.mjs` once a day at most. The set is rebuilt daily.
+- A final is read again for two days, then left alone.
+- Both scripts copy the index files to `docs/changelog/` first.
+- The deep statistics, player projections, injuries and big-league forecasts come from the desk's Python engine, which is separate and takes about two hours. These two scripts do not refresh those, or anything in `data/deep/`. Each file keeps its own `generated` time, so old numbers show their age.
+
+## Before changing any file
+
+```
+node js/pipeline/backup.mjs index.html js/render.js
+```
+
+It writes `docs/changelog/<date>-<file>.bak` and never overwrites one.
+
+## Data shapes
+
+- `data/index.json`: `{season, generated, age:"static", leagues:[{id, name, sport, inSeason}]}`. Nothing else goes in it.
+- `data/leagues/<id>.json`: `{id, name, teams:[...], stats:{scoring:[], defense:[]}, ...}`. A team's `offense` and `defense` map a stat to `[value, rank, sample]`. The label for each stat sits on its entry in `stats`.
+- `data/games/<date>-<league>-<away>-<home>.json`: `{id, date, sport, league, home, away, score, stats:{home, away}, forecast:{expectedMargin, winChance, ...}, injuries, ...}`.
+- `data/players/<league>/<id>.json`: `{id, league, name, position, team, season, games:[], projections:[], ...}`. `game_columns` names the columns of each row in `games`.
+- `data/games/index.json`, `data/leagues/index.json` and `data/players/<league>/index.json` are short lists so the page does not open thousands of files.
+- `inSeason`, `expectedMargin` and `winChance` are spelled as the spec's shapes show them. Every field added since is snake_case.
+
+## Rules that must not change
+
+- Every number has a label: OBSERVED, CALCULATED, ESTIMATED or UNKNOWN. A missing value is the word `"missing"` with UNKNOWN, never 0.
+- "Vs their usual" is what the defense allows minus what the offense averages, times -1 when low is good. Plus favors the ball, minus the defense.
+- Expected = league average + home court + offense + defense, solved for all teams together. Fewer games means more pull toward average. College teams are pulled toward their conference.
+- Style stats get no color and are never added.
+- Seasons come from the date and each league's schedule. A league is in season when its own schedule has a date ahead and its season has begun, or its next match is within 45 days. Never type a season into the code.
+- Betting lines, odds and public betting numbers are never an input to any forecast. The files under `data/games/` hold none. The game center shows a closing line only once a game is over. No picks.
+- Two records are the same team or player only when league, date and both teams agree, or the source shares an ID. Never by name alone.
+- Not being on an injury list is not the same as healthy. A projected lineup is not a confirmed one.
+- Free sources only. If a site's robots.txt or terms say no, leave it and write that in `docs/sources.md`.
+- No keys, passwords or tokens in this repository or in the page.
+- Never call the desk live.
+
+## Put it on GitHub Pages
+
+Push to `main`. In the repository open Settings, Pages, choose "Deploy from a branch", `main`, folder `/ (root)`. There is no build step.

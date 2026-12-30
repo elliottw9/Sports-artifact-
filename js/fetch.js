@@ -15,10 +15,13 @@ const once = (key, make) => { if (!kept.has(key)) kept.set(key, make().catch(e =
 // It lives on a branch of the repository, named in <meta name="data-live">. If it cannot be reached, or belongs to another build, the page shows its own files and their age.
 const LIVE = typeof document === 'undefined' ? '' : document.querySelector('meta[name="data-live"]')?.content || '';
 const fromLive = async (f, quick) => { const c = new AbortController(), t = setTimeout(() => c.abort(), quick ? 5000 : 20000); try { const r = await fetch(`${LIVE}${f}?t=${Math.floor(Date.now() / 3e5)}`, { signal: c.signal }); if (!r.ok) throw new Error(`${f} (${r.status})`); return await r.json(); } finally { clearTimeout(t); } };
-export const live = () => once('live overlay', async () => {
+const liveFull = () => once('live overlay', async () => {
   if (!LIVE) return null; const base = (await (await read('data/index.json')).json()).generated, [now, list] = await Promise.all(['now.json', 'files.json'].map(f => fromLive(f, true).catch(() => null)));
   const N = now?.base === base ? now : null, L = list?.base === base ? list : null; return N || L ? { now: N, files: new Set(L?.files), listed: L?.generated } : null;
 });
+// A slow connection must not hold the page back: after a moment it shows its own files, and draws again when the overlay arrives.
+let late = null, waited = false; export const whenLate = f => { late = f; };
+export const live = async () => { if (!LIVE) return null; const full = liveFull(); if (waited) return Promise.race([full, null]); const got = await Promise.race([full, new Promise(r => setTimeout(r, 1200, 'slow'))]); if (got !== 'slow') return got; if (!waited) { waited = true; full.then(l => { if (!l) return; for (const k of [...kept.keys()]) if (k !== 'live overlay' && !k.includes('pack') && !k.startsWith('own deep/')) kept.delete(k); late?.(); }); } return Promise.race([full, null]); };
 const lay = (g, o) => (o ? { ...g, ...o, forecast: o.forecast ? { ...g.forecast, ...o.forecast } : g.forecast } : g);
 export const getJSON = path => once(path, async () => {
   if (path !== 'index.json' && !path.startsWith('players/')) { const l = await live(); if (l?.files.has(path)) try { return await fromLive(path); } catch { /* the page's own copy is next */ } }
@@ -32,7 +35,7 @@ export const getText = path => once(path, async () => (await read(path)).text())
 // The deeper views keep their own files under data/deep/.
 export const getDeep = path => once('deep/' + path, async () => { const own = await ownDeep(path); if (path !== 'live.json') return own; const l = await live(); if (!l?.now) return own; try { const d = await fromLive('deep-live.json'), games = { ...own.games }; for (const i of new Set([...Object.keys(d.av), ...Object.keys(d.g)])) if (games[i]) games[i] = { ...games[i], ...(d.av[i] ? { av: d.av[i] } : {}), ...(d.g[i] ? { g: { ...games[i].g, ...d.g[i] } } : {}) }; return { ...own, at: d.at, games }; } catch { return own; } });
 const ownDeep = path => once('own deep/' + path, async () => { if (!packs.deep) return (await read(`data/deep/${path}`)).json(); const where = (await once('deep map', async () => (await read('data/packs/deep.json')).json()))[path]; if (where === undefined) throw new Error(`${path} is not in the data`); return (await once(`deep pack ${where}`, () => unpack(`deep-${where}`)))[path]; });
-export const forget = () => kept.clear();
+export const forget = () => { kept.clear(); waited = false; };
 export const refreshes = Boolean(LIVE);
 export const index = () => getJSON('index.json');
 export const leagueList = () => getJSON('leagues/index.json');
