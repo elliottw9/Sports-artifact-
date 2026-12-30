@@ -12,6 +12,8 @@ A dark, phone-first website that breaks down games, teams and players with real 
 | `js/render.js` | Draws the pages. It does no math of its own. |
 | `js/deep.js`, `js/deep.css` | The deeper views: advantages, player and team detail, tactics, who is missing, game center, stat workbook, report, film notes, team library, new metrics, matchup board, player v player, audits. Loaded only when one is opened, into `<section id="desk">`. Written by the engine's merge step, so change them there. |
 | `js/pipeline/` | Node scripts that refresh `data/`. |
+| `pipeline/live/` | The unattended injury refresh, in Python. Reads public feeds only. `state.pkl.gz` and `slate.json` come from the full build. |
+| `.github/workflows/` | `refresh.yml` every half hour, `daily.yml` once a day, `tests.yml` on every push. |
 | `js/tests/` | Tests, `node:test` and `node:assert` only. |
 | `data/` | `index.json`, `leagues/`, `games/`, `players/<league>/`, and `deep/` for the deeper views. |
 | `docs/` | `sources.md`, `proof.md`, `proof.json`, `changelog/`, a copy of `robots.txt`. |
@@ -30,6 +32,7 @@ Node 22 or later.
 
 ```
 node js/pipeline/open-matchday.mjs   # smaller soccer leagues: schedules, averages, matchup effects, forecasts
+node js/pipeline/slate.mjs           # pages for games scheduled since the last full build
 node js/pipeline/scores.mjs          # start times, scores and finals, today, tomorrow and two days back
 node --test js/tests/                # always, before a push
 ```
@@ -38,6 +41,14 @@ node --test js/tests/                # always, before a push
 - A final is read again for two days, then left alone.
 - Both scripts copy the index files to `docs/changelog/` first.
 - The deep statistics, player projections, injuries and big-league forecasts come from the desk's Python engine, which is separate and takes about two hours. These two scripts do not refresh those, or anything in `data/deep/`. Each file keeps its own `generated` time, so old numbers show their age.
+
+## The live branch
+
+- `refresh.yml` and `daily.yml` never commit to `main`. They replace the `live` branch with one commit, so the repository does not grow.
+- `now.json` holds scores, injuries and the forecasts those injuries change. `files.json` lists whole files that replace the ones in `data/`.
+- Both carry `base`, the `generated` time of `data/index.json` they were made for. After a new full build is pushed, the page ignores the old overlay until the jobs have run again, which the push starts.
+- The page finds the branch through `<meta name="data-live">` in `index.html`. If the repository is renamed, change that line.
+- GitHub stops scheduled jobs in a repository with no activity for 60 days. Open Actions and turn them back on.
 
 ## Before changing any file
 
