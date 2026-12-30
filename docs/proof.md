@@ -1,21 +1,22 @@
 # Proof
 
-Made 2026-12-30T06:16:55+00:00 by `check.py`. The test results, comparisons and records are what that run counted.
+Made 2026-12-30T13:52:05+00:00 by `check.py`. The test results, comparisons and records are what that run counted.
 
 ## Tests
 
 - Math, js/tests/math.test.js: 17 passed, 0 failed
 - Data files, js/tests/data.test.js: 18 passed, 0 failed
-- Page files, js/tests/ui.test.js: 8 passed, 0 failed
+- Page files, js/tests/ui.test.js: 9 passed, 0 failed
+- New games, js/tests/slate.test.js: 1 passed, 0 failed
 
 ## Checks between sources
 
-- **Copied numbers against the engine’s own files.** 375,600 numbers in 1,004 games compared, 0 differ.
-- **Soccer goals per match, open-matchday against the engine’s own files.** 96 of 96 teams in the five big leagues have the same goals average in both.
+- **Copied numbers against the engine’s own files.** 357,098 numbers in 957 games compared, 0 differ.
+- **Soccer goals per match, open-matchday against the engine’s own files.** 88 of 96 teams in the five big leagues have the same goals average in both. The rest (Premier League 8) differ because one source holds a match the other does not have yet, or credits an own goal differently.
 - **NBA final scores of December 28, Live2Sport against player box scores.** 4 of 4 finals add up to the same score from the players’ points.
-- **Forecasts against the engine’s own files.** 1,004 forecasts worked out again, 0 differ.
-- **Matchup totals, worked out again from the raw files.** 2,008 sides added up a second way, 0 differ.
-- **League averages, worked out again.** 7,014 averages checked, 0 wrong.
+- **Forecasts against the engine’s own files.** 957 forecasts worked out again, 0 differ.
+- **Matchup totals, worked out again from the raw files.** 1,914 sides added up a second way, 0 differ.
+- **League averages, worked out again.** 7,013 averages checked, 0 wrong.
 
 ## Record
 
@@ -23,14 +24,14 @@ Finished games from December 24 to December 29, each forecast saved before the s
 
 | League | Games | Matchup total | Forecast | Home team |
 |---|---|---|---|---|
-| College women's basketball | 31 | 94% | 94% | 77% |
-| NBA | 29 | 66% | 72% | 55% |
-| NHL | 25 | 56% | 60% | 72% |
-| College men's basketball | 16 | 94% | 88% | 81% |
+| College men's basketball | 66 | 82% | 85% | 83% |
+| College women's basketball | 50 | 86% | 84% | 70% |
+| NBA | 38 | 68% | 74% | 61% |
+| NHL | 36 | 50% | 61% | 67% |
 | NFL | 16 | 62% | 75% | 50% |
-| College football | 10 | 70% | 70% | 50% |
+| College football | 12 | 67% | 75% | 50% |
 | Premier League | 8 | 62% | 88% | 38% |
-| All leagues | 138 | 72% | 77% | 64% |
+| All leagues | 233 | 72% | 77% | 67% |
 
 Smaller soccer leagues use a goals model solved in this site’s own JavaScript. On 3,336 later matches it picked the right result 50% of the time, against 46% for always taking the home team. Its error was 1.016, against 1.066 for the league’s usual home, draw and away rates.
 

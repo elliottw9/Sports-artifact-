@@ -162,7 +162,7 @@
    ]
   }
  ],
- "generated": "2026-12-30T06:16:55+00:00",
+ "generated": "2026-12-30T13:52:05+00:00",
  "tests": {
   "summary": "Run with: node --test js/tests/",
   "sets": [
@@ -176,7 +176,11 @@
    },
    {
     "name": "Page files, js/tests/ui.test.js",
-    "result": "8 passed, 0 failed"
+    "result": "9 passed, 0 failed"
+   },
+   {
+    "name": "New games, js/tests/slate.test.js",
+    "result": "1 passed, 0 failed"
    }
   ]
  },
@@ -191,32 +195,32 @@
   ],
   "rows": [
    [
+    "College men's basketball",
+    66,
+    "82%",
+    "85%",
+    "83%"
+   ],
+   [
     "College women's basketball",
-    31,
-    "94%",
-    "94%",
-    "77%"
+    50,
+    "86%",
+    "84%",
+    "70%"
    ],
    [
     "NBA",
-    29,
-    "66%",
-    "72%",
-    "55%"
+    38,
+    "68%",
+    "74%",
+    "61%"
    ],
    [
     "NHL",
-    25,
-    "56%",
-    "60%",
-    "72%"
-   ],
-   [
-    "College men's basketball",
-    16,
-    "94%",
-    "88%",
-    "81%"
+    36,
+    "50%",
+    "61%",
+    "67%"
    ],
    [
     "NFL",
@@ -227,9 +231,9 @@
    ],
    [
     "College football",
-    10,
-    "70%",
-    "70%",
+    12,
+    "67%",
+    "75%",
     "50%"
    ],
    [
@@ -241,10 +245,10 @@
    ],
    [
     "All leagues",
-    138,
+    233,
     "72%",
     "77%",
-    "64%"
+    "67%"
    ]
   ]
  },
@@ -252,12 +256,12 @@
  "checks": [
   {
    "name": "Copied numbers against the engine’s own files",
-   "result": "375,600 numbers in 1,004 games compared, 0 differ.",
+   "result": "357,098 numbers in 957 games compared, 0 differ.",
    "ok": true
   },
   {
    "name": "Soccer goals per match, open-matchday against the engine’s own files",
-   "result": "96 of 96 teams in the five big leagues have the same goals average in both.",
+   "result": "88 of 96 teams in the five big leagues have the same goals average in both. The rest (Premier League 8) differ because one source holds a match the other does not have yet, or credits an own goal differently.",
    "ok": true
   },
   {
@@ -267,17 +271,17 @@
   },
   {
    "name": "Forecasts against the engine’s own files",
-   "result": "1,004 forecasts worked out again, 0 differ.",
+   "result": "957 forecasts worked out again, 0 differ.",
    "ok": true
   },
   {
    "name": "Matchup totals, worked out again from the raw files",
-   "result": "2,008 sides added up a second way, 0 differ.",
+   "result": "1,914 sides added up a second way, 0 differ.",
    "ok": true
   },
   {
    "name": "League averages, worked out again",
-   "result": "7,014 averages checked, 0 wrong.",
+   "result": "7,013 averages checked, 0 wrong.",
    "ok": true
   }
  ],
