@@ -14,7 +14,7 @@
 - **Fixed shapes for index, league, game and player files**: done. Extra fields sit beside the ones in the spec
 - **snake_case field names**: partly. The spec's own shapes use inSeason, expectedMargin and winChance, so those three are spelled as shown and new fields use snake_case
 - **robots.txt at the root, and a source list**: done, docs/sources.md
-- **GitHub Pages**: ready, not live. No GitHub account is connected to Claude, so it could not be pushed
+- **GitHub Pages**: pushed to main. The owner turns Pages on once in the repository settings
 
 ## Sources
 
@@ -40,7 +40,7 @@
 
 - **Finals read again for two days, then left alone**: done, js/pipeline/scores.mjs
 - **Dated .bak copy before each change**: done, docs/changelog/
-- **The refresh runs by itself**: no. The scripts have to be run. The deep stats need the larger Python engine
+- **The refresh runs by itself**: partly. On GitHub, scores, injuries, small soccer leagues and new games do. The deep stats need the larger Python engine
 
 ## Tests
 

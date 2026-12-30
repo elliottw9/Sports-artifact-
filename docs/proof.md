@@ -1,6 +1,6 @@
 # Proof
 
-Made 2026-12-30T13:52:05+00:00 by `check.py`. The test results, comparisons and records are what that run counted.
+Made 2026-12-30T14:04:07+00:00 by `check.py`. The test results, comparisons and records are what that run counted.
 
 ## Tests
 
@@ -37,7 +37,8 @@ Smaller soccer leagues use a goals model solved in this site’s own JavaScript.
 
 ## Known limits
 
-- The files refresh only when the pipeline is run. Nothing here is live.
+- On GitHub, scores and some injury reports are read about every half hour, and smaller soccer leagues and new games once a day. Season statistics and player projections change only when the full build is run. Nothing here is live.
+- The engine behind this build has 459 checks of its own. On the December 30 morning run 455 passed. The other four: two compare with outside season files that were a night or more behind ours, one found that the source had not yet counted possessions for some of last night’s college games, so those use the standard estimate, and one hit a box score its source has since corrected.
 - PWHL and NLL sections include last season next to this one, because this season is only a few games old. The page says so on every such game.
 - Lineups are never confirmed here, and a missing name on an injury report is not a clean bill of health.
 - Leagues without an open statistics file show results and goals only, or player numbers only.
