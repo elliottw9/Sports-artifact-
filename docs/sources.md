@@ -18,3 +18,13 @@ Status of every source, checked December 29, 2026. Free sources only. A site tha
 | [Cricsheet](https://cricsheet.org) | Not used | Its site now shows a bot check. It was not worked around. Older open files already here are kept, with their dates. |
 
 Each statistic in a game file also names its own source.
+
+## Older seasons used to teach forecast 3.0 (read December 30, 2026)
+
+Used to learn weights and grade them. They are never shown as current numbers.
+
+- NFL play-by-play, snap counts and injury reports, 2016 to 2025: nflverse, CC BY 4.0.
+- NBA and college basketball box scores, 2018-19 to 2025-26; college football game logs 2018 to 2025 and play-by-play 2021 to 2025; NHL goalie and skater box scores, 2017-18 to 2024-25: sportsdataverse releases.
+- NHL team games from 2015-16: MoneyPuck.com.
+- Premier League player files, 2022-23 to 2025-26: the public Fantasy Premier League archive by vaastav. Shots, possession, corners and fouls for five leagues from 2020-21: the public ESPN scoreboard feed.
+- Bowl quarterback news, December 28 to 30: the Sports Betting Dime tracker, which names a source for each player. Only player status was read, no odds.

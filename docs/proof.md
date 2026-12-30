@@ -1,11 +1,11 @@
 # Proof
 
-Made 2026-12-30T16:50:23+00:00 by `check.py`. The test results, comparisons and records are what that run counted.
+Made 2026-12-30T16:53:19+00:00 by `check.py`. The test results, comparisons and records are what that run counted.
 
 ## Tests
 
 - Math, js/tests/math.test.js: 17 passed, 0 failed
-- Data files, js/tests/data.test.js: 19 passed, 1 failed
+- Data files, js/tests/data.test.js: 20 passed, 0 failed
 - Page files, js/tests/ui.test.js: 9 passed, 0 failed
 - New games, js/tests/slate.test.js: 1 passed, 0 failed
 
@@ -14,7 +14,7 @@ Made 2026-12-30T16:50:23+00:00 by `check.py`. The test results, comparisons and 
 - **Copied numbers against the engine’s own files.** 357,098 numbers in 957 games compared, 0 differ.
 - **Soccer goals per match, open-matchday against the engine’s own files.** 88 of 96 teams in the five big leagues have the same goals average in both. The rest (Premier League 8) differ because one source holds a match the other does not have yet, or credits an own goal differently.
 - **NBA final scores of December 28, Live2Sport against player box scores.** 4 of 4 finals add up to the same score from the players’ points.
-- **Forecasts against the engine’s own files.** 957 forecasts worked out again, 1 differ.
+- **Forecasts against the engine’s own files.** 957 forecasts worked out again, 0 differ.
 - **Matchup totals, worked out again from the raw files.** 1,914 sides added up a second way, 0 differ.
 - **League averages, worked out again.** 7,013 averages checked, 0 wrong.
 

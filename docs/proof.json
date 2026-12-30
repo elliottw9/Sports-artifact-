@@ -162,7 +162,7 @@
    ]
   }
  ],
- "generated": "2026-12-30T16:50:23+00:00",
+ "generated": "2026-12-30T16:53:19+00:00",
  "tests": {
   "summary": "Run with: node --test js/tests/",
   "sets": [
@@ -172,7 +172,7 @@
    },
    {
     "name": "Data files, js/tests/data.test.js",
-    "result": "19 passed, 1 failed"
+    "result": "20 passed, 0 failed"
    },
    {
     "name": "Page files, js/tests/ui.test.js",
@@ -271,8 +271,8 @@
   },
   {
    "name": "Forecasts against the engine’s own files",
-   "result": "957 forecasts worked out again, 1 differ.",
-   "ok": false
+   "result": "957 forecasts worked out again, 0 differ.",
+   "ok": true
   },
   {
    "name": "Matchup totals, worked out again from the raw files",
