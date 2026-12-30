@@ -11,7 +11,17 @@ const unpack = async name => {
   return JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
 };
 const once = (key, make) => { if (!kept.has(key)) kept.set(key, make().catch(e => { kept.delete(key); throw e; })); return kept.get(key); };
+// ---------- what the unattended refresh has read since the last full build
+// It lives on a branch of the repository, named in <meta name="data-live">. If it cannot be reached, or belongs to another build, the page shows its own files and their age.
+const LIVE = typeof document === 'undefined' ? '' : document.querySelector('meta[name="data-live"]')?.content || '';
+const fromLive = async (f, quick) => { const c = new AbortController(), t = setTimeout(() => c.abort(), quick ? 5000 : 20000); try { const r = await fetch(`${LIVE}${f}?t=${Math.floor(Date.now() / 3e5)}`, { signal: c.signal }); if (!r.ok) throw new Error(`${f} (${r.status})`); return await r.json(); } finally { clearTimeout(t); } };
+export const live = () => once('live overlay', async () => {
+  if (!LIVE) return null; const base = (await (await read('data/index.json')).json()).generated, [now, list] = await Promise.all(['now.json', 'files.json'].map(f => fromLive(f, true).catch(() => null)));
+  const N = now?.base === base ? now : null, L = list?.base === base ? list : null; return N || L ? { now: N, files: new Set(L?.files), listed: L?.generated } : null;
+});
+const lay = (g, o) => (o ? { ...g, ...o, forecast: o.forecast ? { ...g.forecast, ...o.forecast } : g.forecast } : g);
 export const getJSON = path => once(path, async () => {
+  if (path !== 'index.json' && !path.startsWith('players/')) { const l = await live(); if (l?.files.has(path)) try { return await fromLive(path); } catch { /* the page's own copy is next */ } }
   const group = path.split('/')[0];
   if (!packs[group] || /^(games|leagues)\/index\.json$/.test(path)) return (await read(`data/${path}`)).json();
   const pack = await once(`pack ${group} ${packNumber(path, packs[group])}`, () => unpack(`${group}-${packNumber(path, packs[group])}`));
@@ -20,13 +30,15 @@ export const getJSON = path => once(path, async () => {
 });
 export const getText = path => once(path, async () => (await read(path)).text());
 // The deeper views keep their own files under data/deep/.
-export const getDeep = path => once('deep/' + path, async () => { if (!packs.deep) return (await read(`data/deep/${path}`)).json(); const where = (await once('deep map', async () => (await read('data/packs/deep.json')).json()))[path]; if (where === undefined) throw new Error(`${path} is not in the data`); return (await once(`deep pack ${where}`, () => unpack(`deep-${where}`)))[path]; });
+export const getDeep = path => once('deep/' + path, async () => { const own = await ownDeep(path); if (path !== 'live.json') return own; const l = await live(); if (!l?.now) return own; try { const d = await fromLive('deep-live.json'), games = { ...own.games }; for (const i of new Set([...Object.keys(d.av), ...Object.keys(d.g)])) if (games[i]) games[i] = { ...games[i], ...(d.av[i] ? { av: d.av[i] } : {}), ...(d.g[i] ? { g: { ...games[i].g, ...d.g[i] } } : {}) }; return { ...own, at: d.at, games }; } catch { return own; } });
+const ownDeep = path => once('own deep/' + path, async () => { if (!packs.deep) return (await read(`data/deep/${path}`)).json(); const where = (await once('deep map', async () => (await read('data/packs/deep.json')).json()))[path]; if (where === undefined) throw new Error(`${path} is not in the data`); return (await once(`deep pack ${where}`, () => unpack(`deep-${where}`)))[path]; });
 export const forget = () => kept.clear();
+export const refreshes = Boolean(LIVE);
 export const index = () => getJSON('index.json');
 export const leagueList = () => getJSON('leagues/index.json');
-export const gameList = () => getJSON('games/index.json');
+export const gameList = () => once('games with the overlay', async () => { const [G, l] = await Promise.all([getJSON('games/index.json'), live()]), n = l?.now; if (!n) return G; return { ...G, scores_read: n.generated, injuries_read: n.injuries_read === 'missing' ? G.injuries_read : n.injuries_read, refreshed: true, games: G.games.map(g => { const { injuries, ...o } = n.games[g.id] || {}; return lay(g, n.games[g.id] ? o : null); }).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.minute - b.minute)) }; });
 export const league = id => getJSON(`leagues/${id}.json`);
-export const game = id => getJSON(`games/${id}.json`);
+export const game = id => once(`game ${id}`, async () => { const [g, l] = await Promise.all([getJSON(`games/${id}.json`), live()]), o = l?.now?.games[id]; return o ? { ...lay(g, o), score_read: l.now.generated } : g; });
 export const playerList = id => getJSON(`players/${id}/index.json`);
 export const player = (lg, id) => getJSON(`players/${lg}/${id}.json`);
 // Only leagues whose own schedule still has games from today on. Checked again here, so an old file cannot keep a finished league open.

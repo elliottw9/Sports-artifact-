@@ -1,0 +1,27 @@
+name: Soccer leagues and new games
+# Once a day: smaller soccer leagues from open-matchday, and pages for games scheduled since the last full build.
+on:
+  schedule: [{ cron: '23 9 * * *' }]
+  workflow_dispatch:
+  push: { branches: [main], paths: ['data/index.json', 'js/pipeline/slate.mjs', 'js/pipeline/open-matchday.mjs', '.github/workflows/daily.yml'] }
+permissions: { contents: write }
+concurrency: { group: live, cancel-in-progress: false }
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node js/pipeline/open-matchday.mjs
+      - run: node js/pipeline/slate.mjs
+      - name: Tests on the new files
+        run: node --test js/tests/
+      - name: Get the live branch, if there is one
+        run: git clone -q --depth 1 -b live "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" .live || mkdir -p .live
+      - run: node js/pipeline/to-live.mjs .live
+      - name: Save to the live branch
+        run: sh pipeline/save-live.sh .live "Soccer leagues and new games"
+        env: { TOKEN: '${{ github.token }}' }

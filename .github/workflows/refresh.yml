@@ -1,0 +1,30 @@
+name: Scores and injuries
+# Reads public feeds and writes one small overlay to the "live" branch. The page lays it over its own files.
+on:
+  schedule: [{ cron: '7,37 * * * *' }]
+  workflow_dispatch:
+  push: { branches: [main], paths: ['data/index.json', 'pipeline/live/**', 'js/pipeline/scores.mjs', '.github/workflows/refresh.yml'] }
+permissions: { contents: write }
+concurrency: { group: live, cancel-in-progress: false }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, filter: 'blob:none', sparse-checkout-cone-mode: false, sparse-checkout: "/js/\n/pipeline/\n/data/index.json\n/data/games/index.json\n/data/leagues/index.json\n" }
+      - name: Get the live branch, if there is one
+        run: git clone -q --depth 1 -b live "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" .live || mkdir -p .live
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: pipeline/live/requirements.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install -q -r pipeline/live/requirements.txt && (command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils))
+      - name: Injuries and scores, main leagues
+        run: python3 -W ignore pipeline/live/refresh.py .live
+        continue-on-error: true
+      - name: Scores, every other league
+        run: node js/pipeline/scores.mjs --live .live
+      - name: Save to the live branch
+        run: sh pipeline/save-live.sh .live "Scores and injuries"
+        env: { TOKEN: '${{ github.token }}' }
