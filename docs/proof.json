@@ -162,7 +162,7 @@
    ]
   }
  ],
- "generated": "2026-12-30T17:09:11+00:00",
+ "generated": "2026-12-30T21:37:51+00:00",
  "tests": {
   "summary": "Run with: node --test js/tests/",
   "sets": [
@@ -185,7 +185,7 @@
   ]
  },
  "record": {
-  "note": "Finished games from December 24 to December 29, each forecast saved before the start. These are small samples.",
+  "note": "Finished games from December 24 to December 30, each forecast saved before the start. These are small samples.",
   "columns": [
    "League",
    "Games",
@@ -196,17 +196,17 @@
   "rows": [
    [
     "College men's basketball",
-    66,
+    73,
     "82%",
-    "85%",
-    "83%"
+    "86%",
+    "82%"
    ],
    [
     "College women's basketball",
-    50,
-    "86%",
+    57,
     "84%",
-    "70%"
+    "81%",
+    "65%"
    ],
    [
     "NBA",
@@ -231,24 +231,24 @@
    ],
    [
     "College football",
-    12,
-    "67%",
-    "75%",
-    "50%"
+    13,
+    "69%",
+    "69%",
+    "54%"
    ],
    [
     "Premier League",
-    8,
-    "62%",
-    "88%",
-    "38%"
+    12,
+    "75%",
+    "92%",
+    "33%"
    ],
    [
     "All leagues",
-    233,
-    "72%",
+    252,
+    "73%",
     "77%",
-    "67%"
+    "66%"
    ]
   ]
  },
@@ -256,7 +256,7 @@
  "checks": [
   {
    "name": "Copied numbers against the engine’s own files",
-   "result": "357,098 numbers in 957 games compared, 0 differ.",
+   "result": "346,278 numbers in 931 games compared, 0 differ.",
    "ok": true
   },
   {
@@ -271,12 +271,12 @@
   },
   {
    "name": "Forecasts against the engine’s own files",
-   "result": "957 forecasts worked out again, 0 differ.",
+   "result": "931 forecasts worked out again, 0 differ.",
    "ok": true
   },
   {
    "name": "Matchup totals, worked out again from the raw files",
-   "result": "1,914 sides added up a second way, 0 differ.",
+   "result": "1,862 sides added up a second way, 0 differ.",
    "ok": true
   },
   {
@@ -363,7 +363,7 @@
   "On GitHub, scores and some injury reports are read about every half hour, and smaller soccer leagues and new games once a day. Season statistics and player projections change only when the full build is run. Nothing here is live.",
   "Forecast 3.0 puts every stat both teams have into the margin and the total. Against the forecast it replaced, on later games neither had seen, its chances were better in ten of eleven leagues, clearly so (t of 2 or more) in six: NBA, both college basketball leagues and Bundesliga on the chances, NHL and college football on the margin. In the Premier League the stat weights did slightly worse, so the results rating stays in charge there.",
   "Missing players were tested again on far more seasons than before. The effect is now in use for the NBA, NHL (skaters and goalie), NFL (quarterback and other regulars), both college basketball leagues and the Premier League. The same sum also runs in 36 more soccer leagues on shared weights, better than the old chances on 6,579 later matches (t 5.9). In college hockey the stat weights did worse on 430 later games, so results stay in charge there and the stats only show what those results are made of. College football has no open injury list, so only quarterbacks that a named source says are out count.",
-  "The engine behind this build has 459 checks of its own. On December 30 455 passed. The other four: two compare with outside season files that were a night or more behind ours, one found that the source had not yet counted possessions for some of last night’s college games, so those use the standard estimate, and one hit a box score its source has since corrected.",
+  "The engine behind this build has 459 checks of its own. On the afternoon of December 30 455 passed. The other four: two compare with outside season files that are a night or more behind ours, one hit a box score its source has since corrected, and one found a single Premier League player whose season expected goals the source changed by 0.16 without changing his match lines.",
   "PWHL and NLL sections include last season next to this one, because this season is only a few games old. The page says so on every such game.",
   "Lineups are never confirmed here, and a missing name on an injury report is not a clean bill of health.",
   "Leagues without an open statistics file show results and goals only, or player numbers only.",
