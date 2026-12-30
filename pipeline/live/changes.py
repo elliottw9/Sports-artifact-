@@ -4,10 +4,18 @@ A name that has left the report is written as "no longer listed". That is not th
 import json,math,sys,datetime as dt,glob,os,re
 from zoneinfo import ZoneInfo
 ET=ZoneInfo('America/New_York'); Phi=lambda x:.5*(1+math.erf(x/2**.5)); OUT=re.compile('^(Out|Inj|Sus)')
-def fc(f,a):
+def fc(f,a,w=None):
     """The same sum the page does: strengths, home edge, rest, then availability."""
+    if 'm3' in f:
+        ij=(w[1]['p'] if w and w[1] else 0)-(w[0]['p'] if w and w[0] else 0) if f.get('wh') else 0; mu=f['m3']+ij; sd=math.hypot(f['sg'],f['ea'],f['eh'],.25*ij); return mu,Phi((mu-f['c'])/sd),Phi((-mu-f['c'])/sd),ij
     s=lambda n:f['iv']*((n[1][0]-a['b'][1][0])+(n[1][1]-a['b'][1][1])-(n[0][0]-a['b'][0][0])-(n[0][1]-a['b'][0][1])) if f.get('iv') and a else 0
     ij=s(a['n']) if a else 0; mu=f['rh']-f['ra']+f['hf']+(f.get('rs') or 0)+(f.get('wd') or 0)+ij; sd=math.hypot(f['sg'],math.hypot(math.hypot(f['ea'],f['eh']),(f.get('ie') or 0)*ij)); return mu,Phi((mu-f['c'])/sd),Phi((-mu-f['c'])/sd),ij
+def card(f,av):
+    """The forecast fields that move with injury news. The full build and the half-hourly refresh both use this."""
+    w=(av or {}).get('who'); mu,ph,pa,ij=fc(f,(av or {}).get('adj'),w); o=dict(expectedMargin=round(mu,1),winChance=round(ph,3),win_chance_away=round(pa,3),draw_chance=round(max(0,1-ph-pa),3) if f['c'] else 0,injury_change=round(ij,2))
+    if 'm3' in f:
+        sd=math.hypot(f['sg'],f['ea'],f['eh'],.25*ij); m=lambda x:dict(points=round(x['p'],2),if_doubtful_sit=round(x['q'],2),rows=[dict(name=r[0],why=r[1],points=r[2]) for r in x['r']]) if x else 'missing'; o.update(margin_exact=round(mu,3),low=round(mu-1.2816*sd,1),high=round(mu+1.2816*sd,1),missing=dict(away=m(w and w[0]),home=m(w and w[1])) if f.get('wh') and w else 'missing')
+    return o
 def players(t): return {re.sub('[^a-z]','',p['n'].lower()):p for p in t['rows'] if not p.get('st')}
 def words(o,n):
     if o==n: return None
@@ -37,7 +45,7 @@ def diff(og,ol,ng,nl,today,days=3):
                     if w: q=n or o; P.append([i,s,q['n'],q.get('p') or '',w[0],w[1],q.get('ro') or '',q.get('src') or '',weight(q)])
         o=O.get(i)
         if o and o.get('fx') and g.get('fx'):
-            aa=(a or {}).get('adj'); bb=(b or {}).get('adj'); u=fc(o['fx'],aa); v=fc(g['fx'],bb); dp=v[1]-u[1]
+            aa=(a or {}).get('adj'); bb=(b or {}).get('adj'); u=fc(o['fx'],aa,(a or {}).get('who')); v=fc(g['fx'],bb,(b or {}).get('who')); dp=v[1]-u[1]
             if abs(dp)>=.03: ri=v[3]-u[3]; F.append([i,round(u[1],3),round(v[1],3),round(u[0],2),round(v[0],2),'availability' if abs(ri)>abs((v[0]-u[0])-ri) else 'math' if o['fx'].get('v')!=g['fx'].get('v') else 'results'])
     P.sort(key=lambda r:(-r[5],-r[8])); F.sort(key=lambda r:-abs(r[2]-r[1])); return P,F
 def main(old):

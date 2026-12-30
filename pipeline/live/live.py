@@ -20,6 +20,7 @@ def scores(G):
         for x in b.get('events',[]):
             c=x['competitions'][0]; s=c['status']['type']; q={t['homeAway']:t for t in c['competitors']}; od=(c.get('odds') or [None])[0] or {}; r=dict(s=s['state'],x=s.get('shortDetail') or ''); 
             if s['state']!='pre': r['sc']=[q['away'].get('score'),q['home'].get('score')]
+            if p.endswith('nhl'): r['gk']=[(lambda z:[z['athlete']['displayName'],(z.get('status') or {}).get('name')] if z else None)((q[w].get('probables') or [None])[0]) for w in('away','home')]
             if od.get('details'): r['l']=f"{od['details']}"+(f", total {od['overUnder']}" if od.get('overUnder') else '')
             o[x['id']]=r
     return o
@@ -28,7 +29,7 @@ def run():
     if not ok: raise SystemExit('every injury source failed; the last file is left as it is, and the page will show its age')
     json.dump(A,open('avail.json','w'),ensure_ascii=False); import availjoin as J; J.OBJ.update(S['O']); B=scores(S['G']); out={}
     for g in S['G']:
-        k,a,h=S['K'][g['id']]; av=J.build(g,k,a,h,S['R'].get(k,{}))
+        k,a,h=S['K'][g['id']]; av=J.build(g,k,a,h,S['R'].get(k,{})); J.net(k,(a,h),av,(B.get(g['id']) or {}).get('gk'))
         out[g['id']]=dict(av=av,**({'g':B[g['id']]} if g['id'] in B else {}))
     from join_codes import clean
     s=json.dumps(clean(dict(at=A['at'],built=now(),stats=S['at'],sources=[{q:x.get(q) for q in('sport','source','ok','records','teams','newest','error')} for x in A['sources']],conflicts=A['conflicts'],games=out)),ensure_ascii=False,separators=(',',':'),allow_nan=False); open('live.json','w').write(s); print('live',round(len(s)/1e6,2),'MB',len(out),'games',sum('adj' in v['av'] for v in out.values()),'with injury math',A['conflicts'],'conflicts, failed sources',[f"{x['sport']} {x['source']}" for x in A['sources'] if not x['ok']])

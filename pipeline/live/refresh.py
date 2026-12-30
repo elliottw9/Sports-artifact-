@@ -35,7 +35,7 @@ for g in S['G']:
         deep[i]=av; T=av['t']; f=lambda t:[dict(name=p['n'],position=p.get('p') or M,status=p['s'],reason=p.get('d') or M,role=p.get('ro') or M,source=p['src'],source_time=p.get('at') or M,label='OBSERVED') for p in t['rows'] if not p.get('st')]; cv=[t.get('cov') or [] for t in T]; any_=cv[0] or cv[1]
         o['injuries']=dict(home=f(T[1]),away=f(T[0]),checked=A['at'],sources=dict(home=cv[1],away=cv[0]),label='OBSERVED' if any_ else 'UNKNOWN',note='A player who is not listed is not confirmed healthy.' if any_ else 'No injury report was available for these teams. Nobody here is confirmed healthy.')
         x=FX.get(i)
-        if x and (not b or b['s']=='pre'): mu,ph,pa,ij=changes.fc(x,av.get('adj')); o['forecast']=dict(expectedMargin=round(mu,1),winChance=round(ph,3),win_chance_away=round(pa,3),draw_chance=round(max(0,1-ph-pa),3) if x['c'] else 0,injury_change=round(ij,2))
+        if x and (not b or b['s']=='pre'): J.net(k,(a,h),av,(b or {}).get('gk')); o['forecast']=changes.card(x,av)
     if o: games[ID[i]]=o
 def w(n,o): p=os.path.join(OUT,n); os.makedirs(os.path.dirname(p),exist_ok=True); s=json.dumps(clean(o),ensure_ascii=False,separators=(',',':'),allow_nan=False); open(p,'w').write(s); return len(s)
 z=w('big.json',dict(at=A['at'],sources=[{q:s.get(q) for q in('sport','source','ok','records','error')} for s in A['sources']],games=games)); y=w('deep-live.json',dict(at=A['at'],av=deep,g=B))

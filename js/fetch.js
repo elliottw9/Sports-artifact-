@@ -43,6 +43,7 @@ export const gameList = () => once('games with the overlay', async () => { const
 export const league = id => getJSON(`leagues/${id}.json`);
 export const game = id => once(`game ${id}`, async () => { const [g, l] = await Promise.all([getJSON(`games/${id}.json`), live()]), o = l?.now?.games[id]; return o ? { ...lay(g, o), score_read: l.now.generated } : g; });
 export const playerList = id => getJSON(`players/${id}/index.json`);
+export const forecastFile = id => getJSON(`forecast/${id}.json`);
 export const player = (lg, id) => getJSON(`players/${lg}/${id}.json`);
 // Only leagues whose own schedule still has games from today on. Checked again here, so an old file cannot keep a finished league open.
 export const seasonNow = async (today = localDay()) => { const [i, d] = await Promise.all([index(), leagueList()]), by = Object.fromEntries(d.leagues.map(l => [l.id, l])), coming = {}; (await gameList()).games.forEach(g => (coming[g.league] ??= []).push(g.date)); return i.leagues.filter(l => l.inSeason && inSeason([...(coming[l.id] || []), by[l.id]?.next_game].filter(x => x && x !== 'missing'), today)).map(l => by[l.id]); };

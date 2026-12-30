@@ -44,6 +44,15 @@ export const row = (meta, offenseSide, defenseSide) => {
   };
 };
 // Add a list of rows. 1.00 is one normal difference between teams. Offense + defense = matchup, by construction.
+// Forecast 3.0 for two teams, from the league's file in data/forecast/. The same sum the full build does, before rest and missing players.
+// matchup of one stat = (home offense + road defense) - (road offense + home defense), turned round when low is good, in normal differences, times its weight.
+export const forecastPieces = (m, home, away, { neutral = false, edge = null } = {}) => {
+  if (!m?.teams?.[home] || !m.teams[away] || !m.base[home] || !m.base[away]) return null;
+  const [oh, dh] = m.teams[home], [oa, da] = m.teams[away], T = m.total, results = m.share * (m.base[home][0] - m.base[away][0]); let total = T.league + T.base + T.share * ((T.team[home] || 0) + (T.team[away] || 0)), told = 0;
+  const stats = m.stats.map((s, i) => { const x = oh[i] + da[i], y = oa[i] + dh[i], z = sign(s.good) ? sign(s.good) / s.spread : 0, u = m.share * s.c + s.w; told += z * (x - y) * m.share * s.c; if (s.wt) total += (s.wt * (x + y)) / s.us; return [z * x * u, -z * y * u, x, y]; });
+  const at = neutral ? 0 : m.home + (edge === null ? 0 : edge - m.hfa), other = results - told, before = at + other + stats.reduce((t, s) => t + s[0] + s[1], 0), [kink, slope] = m.stretch || [0, 0], lopsided = slope * Math.max(Math.abs(before) - kink, 0) * Math.sign(before);
+  return { home: at, other, lopsided, stats, margin: before + lopsided, total, errors: [m.base[away][1] * m.test.fac, m.base[home][1] * m.test.fac] };
+};
 export const totals = rows => rows.filter(r => r.counts).reduce((t, r) => ({
   count: t.count + 1, offense: t.offense + r.offenseShare, defense: t.defense + r.defenseShare, matchup: t.matchup + r.matchupShare, usual: t.usual + r.usualShare,
 }), { count: 0, offense: 0, defense: 0, matchup: 0, usual: 0 });

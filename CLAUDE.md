@@ -16,7 +16,7 @@ A dark, phone-first website that breaks down games, teams and players with real 
 | `.github/workflows/` | `refresh.yml` every half hour, `daily.yml` once a day, `tests.yml` on every push. |
 | `js/tests/` | Tests, `node:test` and `node:assert` only. |
 | `manifest.webmanifest`, `icon-*.png` | Let a phone add the site to its home screen. |
-| `data/` | `index.json`, `leagues/`, `games/`, `players/<league>/`, and `deep/` for the deeper views. |
+| `data/` | `index.json`, `leagues/`, `games/`, `forecast/`, `players/<league>/`, and `deep/` for the deeper views. |
 | `docs/` | `sources.md`, `proof.md`, `proof.json`, `changelog/`, a copy of `robots.txt`. |
 
 ## Run it
@@ -64,6 +64,7 @@ It writes `docs/changelog/<date>-<file>.bak` and never overwrites one.
 - `data/index.json`: `{season, generated, age:"static", leagues:[{id, name, sport, inSeason}]}`. Nothing else goes in it.
 - `data/leagues/<id>.json`: `{id, name, teams:[...], stats:{scoring:[], defense:[]}, ...}`. A team's `offense` and `defense` map a stat to `[value, rank, sample]`. The label for each stat sits on its entry in `stats`.
 - `data/games/<date>-<league>-<away>-<home>.json`: `{id, date, sport, league, home, away, score, stats:{home, away}, forecast:{expectedMargin, winChance, ...}, injuries, ...}`.
+- `data/forecast/<league>.json`: the forecast's own numbers: `stats` (name, group, weight `w`, share of past results `c`), team ratings `teams` as `[offense, defense]`, `test`, `missing`, `left_out`. A game's `forecast.pieces.stats` follows the same order: `[points from home offense, points from road offense, home value above average, road value above average]`.
 - `data/players/<league>/<id>.json`: `{id, league, name, position, team, season, games:[], projections:[], ...}`. `game_columns` names the columns of each row in `games`.
 - `data/games/index.json`, `data/leagues/index.json` and `data/players/<league>/index.json` are short lists so the page does not open thousands of files.
 - `inSeason`, `expectedMargin` and `winChance` are spelled as the spec's shapes show them. Every field added since is snake_case.
@@ -73,6 +74,8 @@ It writes `docs/changelog/<date>-<file>.bak` and never overwrites one.
 - Every number has a label: OBSERVED, CALCULATED, ESTIMATED or UNKNOWN. A missing value is the word `"missing"` with UNKNOWN, never 0.
 - "Vs their usual" is what the defense allows minus what the offense averages, times -1 when low is good. Plus favors the ball, minus the defense.
 - Expected = league average + home court + offense + defense, solved for all teams together. Fewer games means more pull toward average. College teams are pulled toward their conference.
+- Forecast margin = home + every stat's matchup times its weight + past results no stat explains + lopsided step + rest + missing players. Weights are learned on earlier seasons with all stats in at once and graded on later ones. No weight may point the wrong way. A league whose stat weights do clearly worse than results keeps the results rating (`mode: "results"`).
+- A missing-player effect moves a forecast only after passing on several seasons. "Did not play last game" is what the box score shows, not an injury claim. A college quarterback counts only when a named source says he is out, and the line says "press report, not confirmed".
 - Style stats get no color and are never added.
 - Seasons come from the date and each league's schedule. A league is in season when its own schedule has a date ahead and its season has begun, or its next match is within 45 days. Never type a season into the code.
 - Betting lines, odds and public betting numbers are never an input to any forecast. The files under `data/games/` hold none. The game center shows a closing line only once a game is over. No picks.
