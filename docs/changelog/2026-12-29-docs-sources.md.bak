@@ -1,0 +1,20 @@
+# Sources
+
+Status of every source, checked December 29, 2026. Free sources only. A site that disallows automated reading is left alone.
+
+| Source | Status | Notes |
+|---|---|---|
+| [ESPN public scoreboard feed](https://www.espn.com) | Used | Schedules, scores, box scores, injuries. Keyless. The feed has no published license, so only numbers are used and nothing is resold. ESPN web pages are not read. |
+| [sportsdataverse](https://github.com/sportsdataverse) | Used | Play-by-play and box score files for NBA, WNBA and college. Open release files. |
+| [nflverse](https://github.com/nflverse/nflverse-data) | Used | NFL play-by-play, rosters, snaps, charting. Open release files, CC BY 4.0. |
+| [open-matchday](https://github.com/oladeeayo/open-matchday) | Used | Named in the spec. Checked and working: 134 league folders read. Used for schedules, season averages and forecasts in 39 soccer leagues. Terms: non-commercial, credit required, no selling. Raw rows are not republished. Skipped inside it: rows from Soccerway and football-data.co.uk, plus odds and xG columns. |
+| [Live2Sport](https://live2sport.com/sports-api.php) | Used | Named in the spec. Checked and working, no key, at most one request every five seconds. Used to see which rugby and cricket leagues have dates ahead, and to check NBA finals. It has schedules and scores but no team or player statistics. Its odds and predictions are thrown away on arrival. Terms: personal and non-commercial, raw feed not republished. |
+| [National Weather Service](https://api.weather.gov) | Used | Stadium weather for outdoor football. |
+| NCAA and league box scores | Used | College hockey, lacrosse and small-college season totals, each named in its league file. |
+| [Premier League fantasy feed](https://fantasy.premierleague.com) | Used | Premier League injuries. |
+| [Hoops Nightly and LUMA](https://hoopsnightly.com) | Used | NBA lineup and impact numbers, CC BY 4.0. https://lumahoops.org |
+| NHL, NBA.com and NCAA.com pages, KenPom, Barttorvik, football-data.co.uk, OpenDota, Jolpica | Not used | Their robots.txt names Claude or limits automated reading. Left alone. |
+| EuroLeague, PGA ShotLink, Opta, IMPECT, World Aquatics, EHF, PFF, World Athletics | Not used | Terms forbid this use, or the data is paid. Left alone. |
+| [Cricsheet](https://cricsheet.org) | Not used | Its site now shows a bot check. It was not worked around. Older open files already here are kept, with their dates. |
+
+Each statistic in a game file also names its own source.

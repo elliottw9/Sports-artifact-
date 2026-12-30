@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# A static site of JSON files. Data licenses are listed in docs/sources.md.

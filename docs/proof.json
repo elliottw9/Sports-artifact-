@@ -1,0 +1,366 @@
+{
+ "spec": [
+  {
+   "part": "Overview and seasons",
+   "items": [
+    {
+     "line": "Dark, phone-first site for games, teams and players",
+     "status": "done"
+    },
+    {
+     "line": "Season worked out from the date, never typed in",
+     "status": "done, and a test looks for typed-in seasons"
+    },
+    {
+     "line": "Only leagues in season are loaded, from each league's own schedule",
+     "status": "done, the count is at the top of this page"
+    },
+    {
+     "line": "Every file carries its own generated time, shown on this page",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "part": "Tech",
+   "items": [
+    {
+     "line": "HTML and vanilla JavaScript only, no build step",
+     "status": "done"
+    },
+    {
+     "line": "JSON in data/, plus js/ and docs/, with CLAUDE.md at the root",
+     "status": "done"
+    },
+    {
+     "line": "Fixed shapes for index, league, game and player files",
+     "status": "done. Extra fields sit beside the ones in the spec"
+    },
+    {
+     "line": "snake_case field names",
+     "status": "partly. The spec's own shapes use inSeason, expectedMargin and winChance, so those three are spelled as shown and new fields use snake_case"
+    },
+    {
+     "line": "robots.txt at the root, and a source list",
+     "status": "done, docs/sources.md"
+    },
+    {
+     "line": "GitHub Pages",
+     "status": "ready, not live. No GitHub account is connected to Claude, so it could not be pushed"
+    }
+   ]
+  },
+  {
+   "part": "Sources",
+   "items": [
+    {
+     "line": "Live2Sport",
+     "status": "done, for schedules and score checks. It has no team or player stats"
+    },
+    {
+     "line": "open-matchday",
+     "status": "done, 39 soccer leagues"
+    },
+    {
+     "line": "Only free, no-key sources that allow it",
+     "status": "done. Sites that say no are listed and left alone"
+    }
+   ]
+  },
+  {
+   "part": "Math",
+   "items": [
+    {
+     "line": "Vs their usual, with the spec's examples",
+     "status": "done and tested: +0.58, -0.58, -5"
+    },
+    {
+     "line": "Average + home court + offense + defense, solved together, pulled toward average",
+     "status": "done and tested, and matched against a second solver"
+    },
+    {
+     "line": "College teams start from conference level",
+     "status": "done in the engine that makes the college numbers, and tested here"
+    },
+    {
+     "line": "Style stats without color and never added",
+     "status": "done"
+    },
+    {
+     "line": "Each stat's direction checked against scoring in its own league",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "part": "Labels and honesty",
+   "items": [
+    {
+     "line": "A label on every number, missing never shown as 0",
+     "status": "done and tested"
+    },
+    {
+     "line": "Not listed is not the same as healthy, projected is not confirmed",
+     "status": "done, said on the pages"
+    },
+    {
+     "line": "No mixed seasons",
+     "status": "partly. PWHL and NLL show last season in separate, named sections because this season is only a few games old. Tennis, some cricket and Dota tables also cover more than one season and say so"
+    }
+   ]
+  },
+  {
+   "part": "Upkeep",
+   "items": [
+    {
+     "line": "Finals read again for two days, then left alone",
+     "status": "done, js/pipeline/scores.mjs"
+    },
+    {
+     "line": "Dated .bak copy before each change",
+     "status": "done, docs/changelog/"
+    },
+    {
+     "line": "The refresh runs by itself",
+     "status": "no. The scripts have to be run. The deep stats need the larger Python engine"
+    }
+   ]
+  },
+  {
+   "part": "Tests",
+   "items": [
+    {
+     "line": "node --test js/tests/ and math.test.js alone",
+     "status": "done"
+    },
+    {
+     "line": "Served with python3 -m http.server 8000",
+     "status": "done"
+    },
+    {
+     "line": "JSDOM",
+     "status": "not needed. Pages were checked in a real browser"
+    }
+   ]
+  },
+  {
+   "part": "One artifact",
+   "items": [
+    {
+     "line": "Everything in one place",
+     "status": "done. The main desk and this build are one page with one menu"
+    }
+   ]
+  },
+  {
+   "part": "Artifact ID in the footer",
+   "items": [
+    {
+     "line": "daacb23a-7a45-4590-b85c-6d595fd7ce3f",
+     "status": "not found. No page with that ID opens from this account"
+    }
+   ]
+  }
+ ],
+ "generated": "2026-12-30T06:16:55+00:00",
+ "tests": {
+  "summary": "Run with: node --test js/tests/",
+  "sets": [
+   {
+    "name": "Math, js/tests/math.test.js",
+    "result": "17 passed, 0 failed"
+   },
+   {
+    "name": "Data files, js/tests/data.test.js",
+    "result": "18 passed, 0 failed"
+   },
+   {
+    "name": "Page files, js/tests/ui.test.js",
+    "result": "8 passed, 0 failed"
+   }
+  ]
+ },
+ "record": {
+  "note": "Finished games from December 24 to December 29, each forecast saved before the start. These are small samples.",
+  "columns": [
+   "League",
+   "Games",
+   "Matchup total",
+   "Forecast",
+   "Home team"
+  ],
+  "rows": [
+   [
+    "College women's basketball",
+    31,
+    "94%",
+    "94%",
+    "77%"
+   ],
+   [
+    "NBA",
+    29,
+    "66%",
+    "72%",
+    "55%"
+   ],
+   [
+    "NHL",
+    25,
+    "56%",
+    "60%",
+    "72%"
+   ],
+   [
+    "College men's basketball",
+    16,
+    "94%",
+    "88%",
+    "81%"
+   ],
+   [
+    "NFL",
+    16,
+    "62%",
+    "75%",
+    "50%"
+   ],
+   [
+    "College football",
+    10,
+    "70%",
+    "70%",
+    "50%"
+   ],
+   [
+    "Premier League",
+    8,
+    "62%",
+    "88%",
+    "38%"
+   ],
+   [
+    "All leagues",
+    138,
+    "72%",
+    "77%",
+    "64%"
+   ]
+  ]
+ },
+ "soccer": "Smaller soccer leagues use a goals model solved in this site’s own JavaScript. On 3,336 later matches it picked the right result 50% of the time, against 46% for always taking the home team. Its error was 1.016, against 1.066 for the league’s usual home, draw and away rates.",
+ "checks": [
+  {
+   "name": "Copied numbers against the engine’s own files",
+   "result": "375,600 numbers in 1,004 games compared, 0 differ.",
+   "ok": true
+  },
+  {
+   "name": "Soccer goals per match, open-matchday against the engine’s own files",
+   "result": "96 of 96 teams in the five big leagues have the same goals average in both.",
+   "ok": true
+  },
+  {
+   "name": "NBA final scores of December 28, Live2Sport against player box scores",
+   "result": "4 of 4 finals add up to the same score from the players’ points.",
+   "ok": true
+  },
+  {
+   "name": "Forecasts against the engine’s own files",
+   "result": "1,004 forecasts worked out again, 0 differ.",
+   "ok": true
+  },
+  {
+   "name": "Matchup totals, worked out again from the raw files",
+   "result": "2,008 sides added up a second way, 0 differ.",
+   "ok": true
+  },
+  {
+   "name": "League averages, worked out again",
+   "result": "7,014 averages checked, 0 wrong.",
+   "ok": true
+  }
+ ],
+ "sources": [
+  {
+   "name": "ESPN public scoreboard feed",
+   "url": "https://www.espn.com",
+   "used": true,
+   "note": "Schedules, scores, box scores, injuries. Keyless. The feed has no published license, so only numbers are used and nothing is resold. ESPN web pages are not read."
+  },
+  {
+   "name": "sportsdataverse",
+   "url": "https://github.com/sportsdataverse",
+   "used": true,
+   "note": "Play-by-play and box score files for NBA, WNBA and college. Open release files."
+  },
+  {
+   "name": "nflverse",
+   "url": "https://github.com/nflverse/nflverse-data",
+   "used": true,
+   "note": "NFL play-by-play, rosters, snaps, charting. Open release files, CC BY 4.0."
+  },
+  {
+   "name": "open-matchday",
+   "url": "https://github.com/oladeeayo/open-matchday",
+   "used": true,
+   "note": "Named in the spec. Checked and working: 134 league folders read. Used for schedules, season averages and forecasts in 39 soccer leagues. Terms: non-commercial, credit required, no selling. Raw rows are not republished. Skipped inside it: rows from Soccerway and football-data.co.uk, plus odds and xG columns."
+  },
+  {
+   "name": "Live2Sport",
+   "url": "https://live2sport.com/sports-api.php",
+   "used": true,
+   "note": "Named in the spec. Checked and working, no key, at most one request every five seconds. Used to see which rugby and cricket leagues have dates ahead, and to check NBA finals. It has schedules and scores but no team or player statistics. Its odds and predictions are thrown away on arrival. Terms: personal and non-commercial, raw feed not republished."
+  },
+  {
+   "name": "National Weather Service",
+   "url": "https://api.weather.gov",
+   "used": true,
+   "note": "Stadium weather for outdoor football."
+  },
+  {
+   "name": "NCAA and league box scores",
+   "url": "",
+   "used": true,
+   "note": "College hockey, lacrosse and small-college season totals, each named in its league file."
+  },
+  {
+   "name": "Premier League fantasy feed",
+   "url": "https://fantasy.premierleague.com",
+   "used": true,
+   "note": "Premier League injuries."
+  },
+  {
+   "name": "Hoops Nightly and LUMA",
+   "url": "https://hoopsnightly.com",
+   "used": true,
+   "note": "NBA lineup and impact numbers, CC BY 4.0. https://lumahoops.org"
+  },
+  {
+   "name": "NHL, NBA.com and NCAA.com pages, KenPom, Barttorvik, football-data.co.uk, OpenDota, Jolpica",
+   "url": "",
+   "used": false,
+   "note": "Their robots.txt names Claude or limits automated reading. Left alone."
+  },
+  {
+   "name": "EuroLeague, PGA ShotLink, Opta, IMPECT, World Aquatics, EHF, PFF, World Athletics",
+   "url": "",
+   "used": false,
+   "note": "Terms forbid this use, or the data is paid. Left alone."
+  },
+  {
+   "name": "Cricsheet",
+   "url": "https://cricsheet.org",
+   "used": false,
+   "note": "Its site now shows a bot check. It was not worked around. Older open files already here are kept, with their dates."
+  }
+ ],
+ "limits": [
+  "The files refresh only when the pipeline is run. Nothing here is live.",
+  "PWHL and NLL sections include last season next to this one, because this season is only a few games old. The page says so on every such game.",
+  "Lineups are never confirmed here, and a missing name on an injury report is not a clean bill of health.",
+  "Leagues without an open statistics file show results and goals only, or player numbers only.",
+  "Defender assignments, coverage calls, referee tendencies in small leagues and player tracking are not published free. They are left out, not guessed.",
+  "Start times from the open-matchday file have no time zone, so those games say the time is not listed until the scoreboard has it."
+ ]
+}

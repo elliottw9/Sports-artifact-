@@ -1,0 +1,27 @@
+// Scores, start times and final results from the public scoreboard feed. No key.
+//   node js/pipeline/scores.mjs
+// Reads today, tomorrow and the last two days. A final older than two days is left as it is, and nothing older is asked for again.
+import fs from 'node:fs/promises'; import path from 'node:path'; import { MISSING, localDay } from '../math.js';
+import { backup } from './backup.mjs'; backup(['data/index.json', 'data/games/index.json']);
+const DATA = path.resolve(import.meta.dirname, '../../data'), NOW = new Date().toISOString().slice(0, 19) + '+00:00', back = n => localDay(new Date(Date.now() + n * 864e5)), FROM = back(-2), TO = back(1);
+const read = async f => JSON.parse(await fs.readFile(path.join(DATA, f), 'utf8')), write = (f, o) => fs.writeFile(path.join(DATA, f), JSON.stringify(o)), nap = ms => new Promise(r => setTimeout(r, ms));
+const PATHS = { nba: 'basketball/nba', gl: 'basketball/nba-development', nbl: 'basketball/nbl', mbb: 'basketball/mens-college-basketball?groups=50', wbb: 'basketball/womens-college-basketball?groups=50', nfl: 'football/nfl', cfb: 'football/college-football?groups=80', nhl: 'hockey/nhl', chm: 'hockey/mens-college-hockey', chw: 'hockey/womens-college-hockey', epl: 'soccer/eng.1', elc: 'soccer/eng.2', 'england-league-one': 'soccer/eng.3', 'england-league-two': 'soccer/eng.4', 'england-national-league': 'soccer/eng.5', esp: 'soccer/esp.1', 'spain-la-liga-2': 'soccer/esp.2', ita: 'soccer/ita.1', 'italy-serie-b': 'soccer/ita.2', ger: 'soccer/ger.1', 'germany-2-bundesliga': 'soccer/ger.2', fra: 'soccer/fra.1', 'france-ligue-2': 'soccer/fra.2', 'scotland-premiership': 'soccer/sco.1', 'scotland-championship': 'soccer/sco.2', 'portugal-primeira-liga': 'soccer/por.1', 'netherlands-eredivisie': 'soccer/ned.1', 'belgium-pro-league': 'soccer/bel.1', 'turkey-super-lig': 'soccer/tur.1', 'greece-super-league': 'soccer/gre.1', 'saudi-pro-league': 'soccer/ksa.1', 'australia-a-league': 'soccer/aus.1', 'south-africa-premiership': 'soccer/rsa.1', 'india-super-league': 'soccer/ind.1', ucl: 'soccer/uefa.champions', uel: 'soccer/uefa.europa', uwcl: 'soccer/uefa.wchampions', prem: 'rugby/267979', top14: 'rugby/270559', urc: 'rugby/270557' };
+const words = s => new Set(s.normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(x => x.length > 2 && !['the', 'and', 'club', 'united', 'city', 'town', 'rugby', 'state'].includes(x)));
+const alike = (a, b) => { const A = words(a), B = words(b); let c = 0; A.forEach(x => B.forEach(y => { if (x === y || (x.length > 4 && y.length > 4 && (x.startsWith(y) || y.startsWith(x)))) c++; })); return c; };
+const clock = iso => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(new Date(iso)).replace('\u202f', ' '), q = /(\d+):(\d+) (AM|PM)/.exec(p); return [p, ((+q[1] % 12) + (q[3] === 'PM' ? 12 : 0)) * 60 + +q[2]]; };
+const GI = await read('games/index.json'), want = GI.games.filter(g => g.date >= FROM && g.date <= TO && PATHS[g.league] && !(g.status === 'final' && g.date < FROM)), days = [...new Set(want.map(g => g.league + ' ' + g.date))], log = { asked: 0, matched: 0, finals: 0, failed: [], unmatched: 0 };
+for (const key of days) {
+  const [lg, day] = key.split(' '), [p, q] = PATHS[lg].split('?'), url = `https://site.api.espn.com/apis/site/v2/sports/${p}/scoreboard?dates=${day.replaceAll('-', '')}&limit=500${q ? '&' + q : ''}`; let E;
+  try { const r = await fetch(url); log.asked++; if (!r.ok) throw new Error(r.status); E = (await r.json()).events || []; } catch (e) { log.failed.push(`${key} ${e.message}`); continue; } await nap(250);
+  const X = E.map(e => { const c = e.competitions[0], t = Object.fromEntries(c.competitors.map(z => [z.homeAway, z])); return { id: e.id, date: e.date, tbd: c.timeValid === false, s: c.status.type, home: t.home, away: t.away }; }).filter(x => x.home && x.away);
+  for (const g of want.filter(g => g.league === lg && g.date === day)) {
+    const f = await read(`games/${g.id}.json`), byId = X.find(x => x.id === f.source_ids?.espn), nm = z => z.team.displayName;
+    // without a shared ID, the league, the day and both teams have to agree, and only one game may fit
+    const fit = byId ? [byId] : X.filter(x => localDay(new Date(x.date)) === day && alike(nm(x.home), g.home.name) && alike(nm(x.away), g.away.name)); if (fit.length !== 1) { log.unmatched++; continue; }
+    const x = fit[0], on = x.s.state !== 'pre', n = v => (/^\d+$/.test(String(v ?? '')) ? +v : MISSING); log.matched++;
+    f.source_ids = { ...(f.source_ids || {}), espn: x.id }; f.status = x.s.state === 'post' ? (x.s.completed ? 'final' : 'not played') : on ? 'in progress' : 'scheduled'; f.status_text = x.s.shortDetail || MISSING; f.score = on && f.status !== 'not played' ? { home: n(x.home.score), away: n(x.away.score), label: 'OBSERVED' } : { home: MISSING, away: MISSING, label: 'UNKNOWN' }; f.score_read = NOW; f.generated = NOW; if (!x.tbd) [f.time, f.minute] = clock(x.date); if (f.status === 'final') log.finals++;
+    await write(`games/${g.id}.json`, f); Object.assign(g, { status: f.status, status_text: f.status_text, score: f.score, time: f.time, minute: f.minute });
+  }
+}
+GI.scores_read = GI.generated = NOW; GI.games.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.minute - b.minute)); await write('games/index.json', GI);
+const top = await read('index.json'); top.generated = NOW; await write('index.json', top); console.log(JSON.stringify(log));
