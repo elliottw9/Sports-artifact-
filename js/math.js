@@ -134,3 +134,33 @@ export const showChange = (v, unit = '1') => {
 };
 export const side = v => { const x = has(v) ? +v.toFixed(3) : 0; return x > 0 ? 'offense' : x < 0 ? 'defense' : 'even'; };
 export const ordinal = n => n + ((n % 100 > 10 && n % 100 < 14) ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+
+// ---------- what if: the same forecast with something changed. With nothing changed it gives back the forecast exactly.
+// Players: the usual rotation is rebuilt without whoever is out, and his time goes to the rest, five at a time, nobody above 80% of the game.
+const rebuild = (on, share) => {
+  let w = Object.fromEntries(on.map(p => [p, share[p] ?? 0.05])), full = new Set(), n = {};
+  for (let i = 0; i < 8; i++) { const free = 5 - 0.8 * full.size, open = Object.entries(w).filter(([p]) => !full.has(p)), sum = open.reduce((t, [, v]) => t + v, 0) || 1; n = Object.fromEntries(open.map(([p, v]) => [p, (v * free) / sum])); const over = Object.keys(n).filter(p => n[p] > 0.8); if (!over.length) break; over.forEach(p => full.add(p)); }
+  return { ...Object.fromEntries([...full].map(p => [p, 0.8])), ...n };
+};
+const moved = (P, out) => { const on = Object.keys(P).filter(p => P[p][4] && !out.has(p) && P[p][1] >= 0.05); if (on.length < 5) return 0; const w = rebuild(on, Object.fromEntries(on.map(p => [p, P[p][2]]))); return Object.entries(P).reduce((t, [p, v]) => t + ((w[p] || 0) - v[1]) * v[3], 0); };
+// out: listed out. sat: did not play last game and is on no list, which past games say counts for less.
+export const lineupPoints = (file, team, out, sat = new Set()) => { const P = file.teams[team]; if (!P) return 0; const a = moved(P, out); return file.effect * a + (sat.size ? file.sat_out * (moved(P, new Set([...out, ...sat])) - a) : 0); };
+export const spreadOf = f => (has(f.low) && has(f.high) ? (f.high - f.low) / 2 / 1.2816 : null);
+// Where a home win and an away win begin on the margin scale, worked back from the forecast's own chances. The space between them is the draw.
+const inverse = p => { let lo = -6, hi = 6; for (let i = 0; i < 44; i++) { const z = (lo + hi) / 2; if (normalCdf(z) < p) lo = z; else hi = z; } return (lo + hi) / 2; }, firm = p => p > 0.002 && p < 0.998;
+export const cuts = f => { const sd = spreadOf(f), mu = f.margin_exact ?? f.expectedMargin; if (!f.draw_chance) { const c = firm(f.winChance) ? mu - sd * inverse(f.winChance) : 0; return [c, -c]; } return [firm(f.winChance) ? mu - sd * inverse(f.winChance) : 0.5, firm(f.win_chance_away) ? -mu - sd * inverse(f.win_chance_away) : 0.5]; };
+// change: home (points of home edge), stats {index: [change for the away side, change for the home side]}, rest and lineup in points toward the home team
+export const whatIf = (f, m, change = {}) => {
+  const p = f.pieces, [kink, slope] = m.stretch || [0, 0], big = v => slope * Math.max(Math.abs(v) - kink, 0) * Math.sign(v), before = p.home + p.other + p.stats.reduce((t, s) => t + s[0] + s[1], 0); let now = before + ((change.home ?? p.home) - p.home), total = f.expected_total;
+  for (const [i, [a, h]] of Object.entries(change.stats || {})) { const s = m.stats[i], z = sign(s.good) ? sign(s.good) / s.spread : 0; now += z * (h - a) * (m.share * s.c + s.w); if (s.wt) total += (s.wt * (a + h)) / s.us; }
+  const margin = f.margin_exact + (now + big(now)) - (before + big(before)) + (change.rest || 0) + (change.lineup || 0), sd = spreadOf(f), [ch, ca] = cuts(f);
+  return { margin, total, home: (total + margin) / 2, away: (total - margin) / 2, winHome: normalCdf((margin - ch) / sd), winAway: normalCdf((-margin - ca) / sd), sd };
+};
+// Chance of each size of result, from the forecast margin and its spread. cut: the first margin that counts as a wide win.
+export const sizes = (margin, sd, cut, [ch, ca] = [0, 0]) => { const at = x => normalCdf((x - margin) / sd), far = cut - 0.5; return [at(-far), Math.max(0, at(-ca) - at(-far)), Math.max(0, at(ch) - at(-ca)), Math.max(0, at(far) - at(ch)), 1 - at(far)]; };
+// Exact scores when goals come one at a time at a steady rate. Used for soccer only.
+export const scoreGrid = (home, away, top = 6) => { const p = (l, k) => { let v = Math.exp(-l); for (let i = 1; i <= k; i++) v *= l / i; return v; }, L = []; for (let h = 0; h < 9; h++) for (let a = 0; a < 9; a++) L.push([a, h, p(Math.max(home, 0.05), h) * p(Math.max(away, 0.05), a)]); return L.sort((x, y) => y[2] - x[2]).slice(0, top); };
+// ---------- the record: forecasts written before the game against the result
+export const grade = L => { if (!L.length) return null; const R = L.filter(g => g.diff !== 0), right = R.filter(g => g.home > g.away === g.diff > 0).length, mean = f => L.reduce((t, g) => t + f(g), 0) / L.length; return { games: L.length, decided: R.length, right, share: R.length ? right / R.length : null, said: R.length ? R.reduce((t, g) => t + Math.max(g.home, g.away) / (g.home + g.away), 0) / R.length : null, miss: mean(g => Math.abs(g.diff - g.margin)), lean: mean(g => g.diff - g.margin) }; };
+export const buckets = (L, cuts = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0001]) => cuts.slice(1).map((hi, i) => { const lo = cuts[i], X = L.filter(g => g.diff !== 0).map(g => { const p = Math.max(g.home, g.away) / (g.home + g.away); return { p, won: g.home > g.away === g.diff > 0 }; }).filter(x => x.p >= lo && x.p < hi); return { lo, hi: Math.min(hi, 1), games: X.length, said: X.length ? X.reduce((t, x) => t + x.p, 0) / X.length : null, won: X.filter(x => x.won).length }; });
+export const eloChance = (home, away) => 1 / (1 + 10 ** ((away - home) / 400));

@@ -141,12 +141,29 @@ footer{max-width:1040px;margin:auto;padding:18px var(--gut) 40px;border-top:1px 
 
 #main .sub{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule)}#main .sub::-webkit-scrollbar{display:none}#main .sub a{flex:none;white-space:nowrap;color:var(--soft);text-decoration:none;padding:8px 0;min-height:40px;border-bottom:2px solid transparent}#main .sub a[aria-current]{color:var(--text);border-color:var(--warn)}
 .deep-on #main{padding-bottom:14px}.deep-on #desk{padding-bottom:60px;min-height:60vh}#desk.ingame #v>.hd:first-child{display:none}
+#main .hero h1{font-size:clamp(1.7rem,7.4vw,2.6rem);letter-spacing:-.025em}#main .hero p{margin:6px 0 0}
+#main .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));padding:12px 0 4px}
+#main .card{display:grid;gap:7px;align-content:start;background:var(--deck);border-radius:10px;padding:13px 14px 14px;color:var(--text);text-decoration:none;min-width:0}#main .card:hover{background:var(--deck2)}
+#main .ct,#main .cp{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--soft)}#main .cp{font-size:.9rem;align-items:baseline}#main .cp>:nth-child(2){color:var(--text);text-align:center}
+#main .br{display:flex;gap:8px;align-items:baseline;min-width:0}#main .br b{font-weight:650;line-height:1.2;min-width:0}#main .br small{color:var(--soft);font-size:.8rem;flex:1;white-space:nowrap}
+#main .pn{font:700 1.6rem/1 var(--num);min-width:2ch;text-align:right}#main .pn.was{font-size:1.05rem;font-weight:500;color:var(--soft)}
+#main .card .odds,#main .wans .odds{height:9px}#main .cw{font-size:.84rem;color:var(--soft);line-height:1.5}#main .cw b{font-weight:600}
+#main .seg button{border-radius:999px;padding:7px 14px;min-height:40px}#main .pick .btn[aria-current]{background:var(--text);color:var(--ink);font-weight:650}
+#main .sizes{display:grid;gap:8px}#main .sizes>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:.9rem}#main .sizes i{grid-column:1/-1;grid-row:2;height:7px;border-radius:0 4px 4px 0;min-width:2px}#main .sizes b{text-align:right}
+#main .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}#main .chips>span{background:var(--deck2);border-radius:6px;padding:6px 10px;font-size:.9rem}
+#main #wi{display:grid;gap:22px;min-width:0}#main #wi>*{min-width:0}#main .wans{position:sticky;top:calc(51px + env(safe-area-inset-top));z-index:3;background:var(--deck2);box-shadow:0 10px 18px -10px #000a;gap:8px;padding:12px 16px}
+#main .wtop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;font-size:.9rem}#main .wtop b{display:block;font:700 1.9rem/1.05 var(--num)}#main .wtop .home:last-child{text-align:right}#main .wtop .mid{text-align:center;font-weight:650}#main .wtop small{display:block;font-weight:400;color:var(--soft)}
+#main input[type=range]{padding:0;border:0;background:none;accent-color:var(--warn);min-height:44px}#main #wi h3{margin-top:4px}
+#main .pls{display:grid}#main .pl{display:flex;justify-content:space-between;text-align:left;gap:12px;background:none!important;color:var(--text)!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0;padding:10px 0;font-weight:400!important}#main .pl small{display:block;color:var(--soft);font-size:.82rem}#main .pl b{flex:none;font-weight:600;color:var(--off)}#main .pl[aria-pressed=true] b{color:var(--def)}#main .pl[aria-pressed=true] span{color:var(--soft)}
+#main .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}#main .tiles b{display:block;font:700 1.7rem/1.1 var(--num)}#main .tiles span{font-size:.86rem;color:var(--soft)}
+#main .rg{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule);color:var(--text);text-decoration:none}#main .rg small{display:block;color:var(--soft);font-size:.82rem}#main .rg>b{flex:none}#main .lk{background:none;border:0;padding:0;min-height:32px;color:var(--home);text-decoration:underline;text-underline-offset:3px;text-align:left}
+#main .out td{vertical-align:middle}#main .out th{white-space:normal;min-width:62px}#main .out td:first-child,#main .out th:first-child{white-space:normal;max-width:30vw;min-width:96px}#main .out td,#main .out th{padding-left:6px;padding-right:6px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div role="navigation" aria-label="Main">
-<a href="#/" data-nav="games">Games</a><a href="#/leagues" data-nav="leagues">Leagues</a><a href="#/compare" data-nav="compare">Matchups</a><a href="#/players" data-nav="players">Players</a><a href="#/status" data-nav="status">Proof</a>
+<a href="#/" data-nav="games">Games</a><a href="#/outlook" data-nav="outlook">Outlook</a><a href="#/record" data-nav="record">Record</a><a href="#/compare" data-nav="compare">Matchups</a><a href="#/players" data-nav="players">Players</a><a href="#/leagues" data-nav="leagues">Leagues</a><a href="#/status" data-nav="status">Proof</a>
 </div></header>
 <main id="main" tabindex="-1"><p>Loading the games.</p></main>
 <section id="desk" aria-live="polite" hidden><nav id="ng" hidden></nav><nav id="nv" hidden></nav><span id="cur" hidden></span><button id="rf" type="button" hidden>Refresh</button><div id="v"></div><div id="tip" hidden></div><dialog id="xp" aria-label="What this stat means"></dialog></section>

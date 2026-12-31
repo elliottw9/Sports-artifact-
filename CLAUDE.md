@@ -10,13 +10,14 @@ A dark, phone-first website that breaks down games, teams and players with real 
 | `js/fetch.js` | Reads `data/`, once per file per visit. Loads only leagues in season. |
 | `js/math.js` | All arithmetic: seasons, "Vs their usual", expected values, totals, the solver, chances, number writing. |
 | `js/render.js` | Draws the pages. It does no math of its own. |
+| `js/board.js` | The forecast board (home page), What if, How it could finish, NBA lineups, Outlook, Record and Outside check. Drawing only; its math is at the end of `math.js`. |
 | `js/deep.js`, `js/deep.css` | The deeper views: advantages, player and team detail, tactics, who is missing, game center, stat workbook, report, film notes, team library, new metrics, matchup board, player v player, audits. Loaded only when one is opened, into `<section id="desk">`. Written by the engine's merge step, so change them there. |
 | `js/pipeline/` | Node scripts that refresh `data/`. |
 | `pipeline/live/` | The unattended injury refresh, in Python. Reads public feeds only. `state.pkl.gz` and `slate.json` come from the full build. |
 | `.github/workflows/` | `refresh.yml` every half hour, `daily.yml` once a day, `tests.yml` on every push. |
 | `js/tests/` | Tests, `node:test` and `node:assert` only. |
 | `manifest.webmanifest`, `icon-*.png` | Let a phone add the site to its home screen. |
-| `data/` | `index.json`, `leagues/`, `games/`, `forecast/`, `players/<league>/`, and `deep/` for the deeper views. |
+| `data/` | `index.json`, `leagues/`, `games/`, `forecast/`, `players/<league>/`, `more/` for the board, What if, Outlook, Record and Outside check, and `deep/` for the deeper views. |
 | `docs/` | `sources.md`, `proof.md`, `proof.json`, `changelog/`, a copy of `robots.txt`. |
 
 ## Run it
@@ -65,6 +66,7 @@ It writes `docs/changelog/<date>-<file>.bak` and never overwrites one.
 - `data/leagues/<id>.json`: `{id, name, teams:[...], stats:{scoring:[], defense:[]}, ...}`. A team's `offense` and `defense` map a stat to `[value, rank, sample]`. The label for each stat sits on its entry in `stats`.
 - `data/games/<date>-<league>-<away>-<home>.json`: `{id, date, sport, league, home, away, score, stats:{home, away}, forecast:{expectedMargin, winChance, ...}, injuries, ...}`.
 - `data/forecast/<league>.json`: the forecast's own numbers: `stats` (name, group, weight `w`, share of past results `c`), team ratings `teams` as `[offense, defense]`, `test`, `missing`, `left_out`. A game's `forecast.pieces.stats` follows the same order: `[points from home offense, points from road offense, home value above average, road value above average]`.
+- `data/more/`: `board.json` (expected total, range and main reasons per game), `who-<league>.json` (what each player is worth when out), `rest.json`, `outlook.json` (rest of season, played 10,000 times), `record.json` (forecasts logged before the start, with results), `outside.json` (SportsDataHQ ratings, CC BY 4.0, a check and never an input), `nba.json` (Hoops Nightly, CC BY 4.0). Made by the desk's engine, not by the scheduled jobs. With nothing changed, What if must give back the forecast exactly; `js/tests/board.test.js` checks every game.
 - `data/players/<league>/<id>.json`: `{id, league, name, position, team, season, games:[], projections:[], ...}`. `game_columns` names the columns of each row in `games`.
 - `data/games/index.json`, `data/leagues/index.json` and `data/players/<league>/index.json` are short lists so the page does not open thousands of files.
 - `inSeason`, `expectedMargin` and `winChance` are spelled as the spec's shapes show them. Every field added since is snake_case.
