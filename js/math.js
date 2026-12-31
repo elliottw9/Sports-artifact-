@@ -51,7 +51,8 @@ export const forecastPieces = (m, home, away, { neutral = false, edge = null } =
   const [oh, dh] = m.teams[home], [oa, da] = m.teams[away], T = m.total, results = m.share * (m.base[home][0] - m.base[away][0]); let total = T.league + T.base + T.share * ((T.team[home] || 0) + (T.team[away] || 0)), told = 0;
   const stats = m.stats.map((s, i) => { const x = oh[i] + da[i], y = oa[i] + dh[i], z = sign(s.good) ? sign(s.good) / s.spread : 0, u = m.share * s.c + s.w; told += z * (x - y) * m.share * s.c; if (s.wt) total += (s.wt * (x + y)) / s.us; return [z * x * u, -z * y * u, x, y]; });
   const at = neutral ? 0 : m.home + (edge === null ? 0 : edge - m.hfa), other = results - told, before = at + other + stats.reduce((t, s) => t + s[0] + s[1], 0), [kink, slope] = m.stretch || [0, 0], lopsided = slope * Math.max(Math.abs(before) - kink, 0) * Math.sign(before);
-  return { home: at, other, lopsided, stats, margin: before + lopsided, total, errors: [m.base[away][1] * m.test.fac, m.base[home][1] * m.test.fac] };
+  const y = m.lately, lately = y ? { away_form: y.form[away] || 0, home_form: y.form[home] || 0, home_own: neutral ? 0 : y.own[home] || 0 } : null;
+  return { home: at, other, lopsided, ...(y ? { lately } : {}), stats, margin: before + lopsided + (y ? lately.home_form - lately.away_form + lately.home_own : 0), total, errors: [m.base[away][1] * m.test.fac, m.base[home][1] * m.test.fac] };
 };
 export const totals = rows => rows.filter(r => r.counts).reduce((t, r) => ({
   count: t.count + 1, offense: t.offense + r.offenseShare, defense: t.defense + r.defenseShare, matchup: t.matchup + r.matchupShare, usual: t.usual + r.usualShare,
@@ -153,7 +154,7 @@ export const cuts = f => { const sd = spreadOf(f), mu = f.margin_exact ?? f.expe
 export const whatIf = (f, m, change = {}) => {
   const p = f.pieces, [kink, slope] = m.stretch || [0, 0], big = v => slope * Math.max(Math.abs(v) - kink, 0) * Math.sign(v), before = p.home + p.other + p.stats.reduce((t, s) => t + s[0] + s[1], 0); let now = before + ((change.home ?? p.home) - p.home), total = f.expected_total;
   for (const [i, [a, h]] of Object.entries(change.stats || {})) { const s = m.stats[i], z = sign(s.good) ? sign(s.good) / s.spread : 0; now += z * (h - a) * (m.share * s.c + s.w); if (s.wt) total += (s.wt * (a + h)) / s.us; }
-  const margin = f.margin_exact + (now + big(now)) - (before + big(before)) + (change.rest || 0) + (change.lineup || 0), sd = spreadOf(f), [ch, ca] = cuts(f);
+  const own = p.lately && (change.home ?? p.home) !== p.home ? -p.lately.home_own : 0, margin = f.margin_exact + own + (now + big(now)) - (before + big(before)) + (change.rest || 0) + (change.lineup || 0), sd = spreadOf(f), [ch, ca] = cuts(f);
   return { margin, total, home: (total + margin) / 2, away: (total - margin) / 2, winHome: normalCdf((margin - ch) / sd), winAway: normalCdf((-margin - ca) / sd), sd };
 };
 // Chance of each size of result, from the forecast margin and its spread. cut: the first margin that counts as a wide win.

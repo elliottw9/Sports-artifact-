@@ -2,7 +2,7 @@
 import * as M from './math.js'; import * as F from './fetch.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), miss = v => v === undefined || v === null || v === M.MISSING, enc = encodeURIComponent;
 const lab = l => `<span class="lab${l === 'UNKNOWN' ? ' warn' : ''}">${esc(l)}</span>`, day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }), plural = (n, w) => `${n.toLocaleString('en-US')} ${w}${n === 1 ? '' : 's'}`;
-const pct = v => (v > 0.995 && v < 1 ? '&gt;99%' : v < 0.005 && v > 0 ? '&lt;1%' : Math.round(100 * v) + '%'), goals = u => u === 'goals', num = (v, u) => (goals(u) ? Math.max(0, v).toFixed(1) : String(Math.round(Math.max(0, v))));
+const pct = v => (v >= 0.995 ? '&gt;99%' : v <= 0.005 ? '&lt;1%' : Math.round(100 * v) + '%'), goals = u => u === 'goals', num = (v, u) => (goals(u) ? Math.max(0, v).toFixed(1) : String(Math.round(Math.max(0, v))));
 export const more = f => F.getJSON(`more/${f}.json`);
 const odds = (a, h, d = 0) => `<span class="odds" aria-hidden="true"><i style="width:${100 * a}%;background:var(--away)"></i>${d > 0.005 ? `<i style="width:${100 * d}%;background:var(--soft)"></i>` : ''}<i style="flex:1;background:var(--home)"></i></span>`;
 const by = (g, m, n = 1) => (Math.abs(m) < 0.05 ? 'Even game' : `<span class="${m > 0 ? 'home' : 'away'}">${esc((m > 0 ? g.home : g.away).short)}</span> by ${Math.abs(m).toFixed(n)}`);

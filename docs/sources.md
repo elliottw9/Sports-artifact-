@@ -1,9 +1,12 @@
 # Sources
 
-Status of every source, checked December 29, 2026. Free sources only. A site that disallows automated reading is left alone.
+Status of every source, checked December 31, 2026. Free sources only. A site that disallows automated reading is left alone.
 
 | Source | Status | Notes |
 |---|---|---|
+| [SportsDataHQ sports-ratings on GitHub](https://github.com/sports-data-hq/sports-ratings) | Used | Ratings by SportsDataHQ (sportsdatahq.com), CC BY 4.0. An outside model, used only to check this desk’s team order on the Outside check page. Never an input. |
+| [Hoops Nightly NBA tables on GitHub](https://github.com/nightlydata-official/nba-analytics-open-data) | Used | Hoops Nightly, hoopsnightly.com, CC BY 4.0, rounded. Lineups, pairs, on and off the floor, quarters, garbage time and travel, on the Lineups tab of NBA games. |
+| [hoop2vec on GitHub](https://github.com/mkearney/hoop2vec) | Not used | Interesting player data, but the repository has no license, so it is left out. |
 | [ESPN public scoreboard feed](https://www.espn.com) | Used | Schedules, scores, box scores, injuries. Keyless. The feed has no published license, so only numbers are used and nothing is resold. ESPN web pages are not read. |
 | [sportsdataverse](https://github.com/sportsdataverse) | Used | Play-by-play and box score files for NBA, WNBA and college. Open release files. |
 | [nflverse](https://github.com/nflverse/nflverse-data) | Used | NFL play-by-play, rosters, snaps, charting. Open release files, CC BY 4.0. |
