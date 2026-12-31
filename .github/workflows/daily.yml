@@ -3,7 +3,7 @@ name: Soccer leagues and new games
 on:
   schedule: [{ cron: '23 9 * * *' }]
   workflow_dispatch:
-  push: { branches: [main], paths: ['data/index.json', 'js/pipeline/slate.mjs', 'js/pipeline/open-matchday.mjs', '.github/workflows/daily.yml'] }
+  push: { branches: [main], paths: ['data/index.json', 'js/pipeline/slate.mjs', 'js/pipeline/board.mjs', 'js/pipeline/open-matchday.mjs', '.github/workflows/daily.yml'] }
 permissions: { contents: write }
 concurrency: { group: live, cancel-in-progress: false }
 jobs:
@@ -17,6 +17,7 @@ jobs:
         with: { node-version: 22 }
       - run: node js/pipeline/open-matchday.mjs
       - run: node js/pipeline/slate.mjs
+      - run: node js/pipeline/board.mjs
       - name: Tests on the new files
         run: node --test js/tests/
       - name: Get the live branch, if there is one
