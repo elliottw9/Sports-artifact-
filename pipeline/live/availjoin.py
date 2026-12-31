@@ -38,11 +38,16 @@ def points(k,ts,S,o,g):
                 if z:
                     p=b[0]*60*z['f']
                     if abs(p)>=.05: L.append([z['name'],'expected to start at quarterback'+('' if z['same'] else f", {z['main']} has thrown most"),round(p,2)])
-                q=p
+                q=p; done=set()
                 for n,st,ps,ro in R:
                     if ps=='QB' or st not in('Out','Doubtful','Questionable'): continue
                     key=(t,I.NM(n))
-                    if key not in o.sn.index: continue
+                    if key not in o.sn.index:      # the snap counts may carry the full first name: used only when one teammate fits
+                        fi,la=(n.split(' ',1)+[''])[:2]; fi,la=I.NM(fi),I.NM(la); c=[x for u,x in o.sn.index if u==t and la and x.endswith(la) and len(fi)>=3 and x[:-len(la)].startswith(fi)]
+                        if len(c)!=1: continue
+                        key=(t,c[0])
+                    if key in done: continue
+                    done.add(key)
                     v=o.sn.loc[key]; sh=float(max(v.o,v.d)); sh=sh/100 if sh>1.5 else sh
                     if sh<.35: continue
                     d=b[1]*sh; q+=d

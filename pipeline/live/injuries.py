@@ -95,12 +95,24 @@ def when(v):
     if not v: return None
     try: d=datetime.datetime.fromisoformat(v.replace('Z','+00:00')); return d if d.tzinfo else d.replace(tzinfo=UTC)
     except ValueError: return None
+def nick(a,b):
+    """Dax Hill and Daxton Hill: same surname, and one first name is the start of the other, three letters or more. Only ever asked inside one team."""
+    x,y=a.split(' ',1),b.split(' ',1)
+    if len(x)<2 or len(y)<2 or NM(x[1])!=NM(y[1]): return False
+    p,q=sorted((NM(x[0]),NM(y[0])),key=len); return len(p)>=3 and p!=q and q.startswith(p)
 def merge(R,rosters=None,at=None):
     """Joins the sources player by player, keeps every claim, marks disagreement, and picks the official or the clearly newer one."""
     at=at or NOW(); by={}
     full={}
     for r in R:
         if not r.get('short'): full.setdefault((r['sport'],r['team']),{}).setdefault(NM(r['name']),r['name'])
+    for (sp,t),F_ in full.items():   # a nickname in one source and the full name in another are one player when team, position and status all agree and nobody else fits
+        for k,n in list(F_.items()):
+            c=[m for m in F_.values() if nick(n,m)]
+            if len(c)!=1 or len(NM(c[0]))<=len(k): continue
+            A_,B_=[[r for r in R if (r['sport'],r['team'])==(sp,t) and not r.get('short') and NM(r['name'])==NM(z)] for z in(n,c[0])]
+            if {r['status'] for r in A_}&{r['status'] for r in B_} and {r['pos'] for r in A_ if r['pos']}&{r['pos'] for r in B_ if r['pos']}:
+                for r in A_: r['also'],r['name']=r['name'],c[0]
     for r in R:   # an initial and a surname become a full name only when exactly one teammate fits
         if r.get('short'):
             p=r['name'].split(' ',1); ini,last=NM(p[0])[:1],NM(p[-1]); pool={**{NM(n):n for n in (rosters or {}).get((r['sport'],r['team']),[])},**full.get((r['sport'],r['team']),{})}; c={n for k,n in pool.items() if k.startswith(ini) and k.endswith(last)}; c={NM(x):x for x in c}
