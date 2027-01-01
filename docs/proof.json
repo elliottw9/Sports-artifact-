@@ -162,7 +162,7 @@
    ]
   }
  ],
- "generated": "2027-01-01T18:34:55+00:00",
+ "generated": "2027-01-01T18:57:17+00:00",
  "tests": {
   "summary": "Run with: node --test js/tests/",
   "sets": [
@@ -389,7 +389,7 @@
   "On GitHub, scores and some injury reports are read about every half hour, and smaller soccer leagues and new games once a day. Season statistics and player projections change only when the full build is run. Nothing here is live.",
   "Forecast 3.0 puts every stat both teams have into the margin and the total. Against the forecast it replaced, on later games neither had seen, its chances were better in ten of eleven leagues, clearly so (t of 2 or more) in six: NBA, both college basketball leagues and Bundesliga on the chances, NHL and college football on the margin. In the Premier League the stat weights did slightly worse, so the results rating stays in charge there.",
   "Missing players were tested again on far more seasons than before. The effect is now in use for the NBA, NHL (skaters and goalie), NFL (quarterback and other regulars), both college basketball leagues and the Premier League. The same sum also runs in 36 more soccer leagues on shared weights, better than the old chances on 6,579 later matches (t 5.9). In college hockey the stat weights did worse on 430 later games, so results stay in charge there and the stats only show what those results are made of. College football has no open injury list, so only quarterbacks that a named source says are out count.",
-  "The engine behind this build has 459 checks of its own. On the morning of December 31 455 passed. The other four: two compare with outside season files that are a night or more behind ours, one is a 0.0001 rounding difference in an NFL quarterback number, and one found a single hockey player whose quick matchup number is 0.02 off the saved projection.",
+  "The engine behind this build has 459 checks of its own. On the afternoon of January 1, 457 passed. The other two compare with outside season files that are behind ours, so too few teams line up to check. Three others failed first and were fixed: the Any matchup tool read player ranges on an old scale, the NBA shot zones were a day behind, and one check named the older player model.",
   "On December 31 more than ten new ideas were tried on later seasons they had not seen. One got in: in women’s college basketball, a team’s last five games against the forecast and its own home edge (29,824 games, better in all six seasons, t 2.9, and small: the average miss goes from 9.73 to 9.72). A stronger home edge in November also passed there (t 3.0). It has faded by late December, so it is not in yet. Everything else failed or did nothing, including player ratings built from eight seasons of box scores, and each is listed under “Tested and left out” on the Forecast tab.",
   "No public forecast is close to perfect. The scores of single games carry too much luck. Judge it by the Record page.",
   "Trials draw from the same forecast. 100 million of them settle the random error, not the error in the forecast itself, which is far larger.",
