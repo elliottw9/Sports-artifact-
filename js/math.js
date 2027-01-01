@@ -52,7 +52,7 @@ export const forecastPieces = (m, home, away, { neutral = false, edge = null } =
   const stats = m.stats.map((s, i) => { const x = oh[i] + da[i], y = oa[i] + dh[i], z = sign(s.good) ? sign(s.good) / s.spread : 0, u = m.share * s.c + s.w; told += z * (x - y) * m.share * s.c; if (s.wt) total += (s.wt * (x + y)) / s.us; return [z * x * u, -z * y * u, x, y]; });
   const at = neutral ? 0 : m.home + (edge === null ? 0 : edge - m.hfa), other = results - told, before = at + other + stats.reduce((t, s) => t + s[0] + s[1], 0), [kink, slope] = m.stretch || [0, 0], lopsided = slope * Math.max(Math.abs(before) - kink, 0) * Math.sign(before);
   const y = m.lately, lately = y ? { away_form: y.form[away] || 0, home_form: y.form[home] || 0, home_own: neutral ? 0 : y.own[home] || 0 } : null;
-  return { home: at, other, lopsided, ...(y ? { lately } : {}), stats, margin: before + lopsided + (y ? lately.home_form - lately.away_form + lately.home_own : 0), total, errors: [m.base[away][1] * m.test.fac, m.base[home][1] * m.test.fac] };
+  return { home: at, other, lopsided, ...(y ? { lately } : {}), stats, margin: before + lopsided + (y ? lately.home_form - lately.away_form + lately.home_own : 0), total, errors: [m.base[away][1] * m.test.fac * (m.wide?.now || 1), m.base[home][1] * m.test.fac * (m.wide?.now || 1)] };
 };
 export const totals = rows => rows.filter(r => r.counts).reduce((t, r) => ({
   count: t.count + 1, offense: t.offense + r.offenseShare, defense: t.defense + r.defenseShare, matchup: t.matchup + r.matchupShare, usual: t.usual + r.usualShare,

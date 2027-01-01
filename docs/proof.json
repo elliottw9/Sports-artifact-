@@ -162,7 +162,7 @@
    ]
   }
  ],
- "generated": "2026-12-31T15:17:55+00:00",
+ "generated": "2027-01-01T18:34:55+00:00",
  "tests": {
   "summary": "Run with: node --test js/tests/",
   "sets": [
@@ -183,13 +183,17 @@
     "result": "8 passed, 0 failed"
    },
    {
+    "name": "Trial engine, js/tests/trials.test.js, js/tests/trials.test.js",
+    "result": "9 passed, 0 failed"
+   },
+   {
     "name": "New games, js/tests/slate.test.js",
     "result": "1 passed, 0 failed"
    }
   ]
  },
  "record": {
-  "note": "Finished games from December 24 to December 30, each forecast saved before the start. These are small samples.",
+  "note": "Finished games from December 24 to December 31, each forecast saved before the start. These are small samples.",
   "columns": [
    "League",
    "Games",
@@ -199,45 +203,45 @@
   ],
   "rows": [
    [
-    "College men's basketball",
-    108,
-    "76%",
-    "81%",
-    "73%"
-   ],
-   [
     "College women's basketball",
-    98,
-    "78%",
+    169,
+    "73%",
+    "76%",
+    "60%"
+   ],
+   [
+    "College men's basketball",
+    149,
+    "74%",
     "77%",
-    "65%"
-   ],
-   [
-    "NBA",
-    44,
-    "70%",
-    "75%",
-    "61%"
-   ],
-   [
-    "NHL",
-    41,
-    "54%",
-    "63%",
     "66%"
    ],
    [
-    "NFL",
-    16,
-    "62%",
+    "NBA",
+    53,
+    "72%",
     "75%",
-    "50%"
+    "58%"
+   ],
+   [
+    "NHL",
+    49,
+    "51%",
+    "59%",
+    "61%"
    ],
    [
     "College football",
-    15,
-    "67%",
-    "73%",
+    19,
+    "68%",
+    "79%",
+    "63%"
+   ],
+   [
+    "NFL",
+    17,
+    "65%",
+    "76%",
     "53%"
    ],
    [
@@ -249,18 +253,18 @@
    ],
    [
     "All leagues",
-    343,
-    "71%",
-    "76%",
-    "64%"
+    479,
+    "70%",
+    "74%",
+    "61%"
    ]
   ]
  },
- "soccer": "Smaller soccer leagues use a goals model solved in this site’s own JavaScript. On 3,351 later matches it picked the right result 50% of the time, against 46% for always taking the home team. Its error was 1.017, against 1.066 for the league’s usual home, draw and away rates.",
+ "soccer": "Smaller soccer leagues use a goals model solved in this site’s own JavaScript. On 3,352 later matches it picked the right result 50% of the time, against 46% for always taking the home team. Its error was 1.017, against 1.066 for the league’s usual home, draw and away rates.",
  "checks": [
   {
    "name": "Copied numbers against the engine’s own files",
-   "result": "351,366 numbers in 944 games compared, 0 differ.",
+   "result": "358,324 numbers in 966 games compared, 0 differ.",
    "ok": true
   },
   {
@@ -275,17 +279,17 @@
   },
   {
    "name": "Forecasts against the engine’s own files",
-   "result": "944 forecasts worked out again, 0 differ.",
+   "result": "966 forecasts worked out again, 0 differ.",
    "ok": true
   },
   {
    "name": "Matchup totals, worked out again from the raw files",
-   "result": "1,888 sides added up a second way, 0 differ.",
+   "result": "1,932 sides added up a second way, 0 differ.",
    "ok": true
   },
   {
    "name": "League averages, worked out again",
-   "result": "7,013 averages checked, 0 wrong.",
+   "result": "7,014 averages checked, 0 wrong.",
    "ok": true
   }
  ],
@@ -388,6 +392,10 @@
   "The engine behind this build has 459 checks of its own. On the morning of December 31 455 passed. The other four: two compare with outside season files that are a night or more behind ours, one is a 0.0001 rounding difference in an NFL quarterback number, and one found a single hockey player whose quick matchup number is 0.02 off the saved projection.",
   "On December 31 more than ten new ideas were tried on later seasons they had not seen. One got in: in women’s college basketball, a team’s last five games against the forecast and its own home edge (29,824 games, better in all six seasons, t 2.9, and small: the average miss goes from 9.73 to 9.72). A stronger home edge in November also passed there (t 3.0). It has faded by late December, so it is not in yet. Everything else failed or did nothing, including player ratings built from eight seasons of box scores, and each is listed under “Tested and left out” on the Forecast tab.",
   "No public forecast is close to perfect. The scores of single games carry too much luck. Judge it by the Record page.",
+  "Trials draw from the same forecast. 100 million of them settle the random error, not the error in the forecast itself, which is far larger.",
+  "Trials cover 11 leagues: the ones with a record of forecast errors to draw from. Player lines need a tested projection, which exists for games in the next four days.",
+  "In the trials, rebounds and assists follow a player’s points only as closely as they do in real games, and are not forced to add up to a team total.",
+  "On January 1, 2027 the player ranges were found to stop at the best 1 game in 100, and big NBA scorers were about 3% low. Both are fixed. Team margins were not squeezed: see Model tests.",
   "What if changes the forecast with the same math. It does not know how a coach would really change the minutes, and only the NBA, NHL and college basketball have a value for every player.",
   "Season outlook leaves out injuries now and trades to come.",
   "PWHL and NLL sections include last season next to this one, because this season is only a few games old. The page says so on every such game.",
