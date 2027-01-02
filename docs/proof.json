@@ -162,7 +162,7 @@
    ]
   }
  ],
- "generated": "2027-01-01T18:57:17+00:00",
+ "generated": "2027-01-02T04:55:28+00:00",
  "tests": {
   "summary": "Run with: node --test js/tests/",
   "sets": [
@@ -187,13 +187,17 @@
     "result": "9 passed, 0 failed"
    },
    {
+    "name": "Called in advance, small things and Any two, js/tests/call.test.js",
+    "result": "10 passed, 0 failed"
+   },
+   {
     "name": "New games, js/tests/slate.test.js",
     "result": "1 passed, 0 failed"
    }
   ]
  },
  "record": {
-  "note": "Finished games from December 24 to December 31, each forecast saved before the start. These are small samples.",
+  "note": "Finished games from December 24 to January 1, each forecast saved before the start. These are small samples.",
   "columns": [
    "League",
    "Games",
@@ -204,38 +208,38 @@
   "rows": [
    [
     "College women's basketball",
-    169,
-    "73%",
-    "76%",
-    "60%"
-   ],
-   [
-    "College men's basketball",
-    149,
+    187,
     "74%",
     "77%",
-    "66%"
-   ],
-   [
-    "NBA",
-    53,
-    "72%",
-    "75%",
     "58%"
    ],
    [
+    "College men's basketball",
+    161,
+    "74%",
+    "77%",
+    "67%"
+   ],
+   [
+    "NBA",
+    58,
+    "72%",
+    "76%",
+    "57%"
+   ],
+   [
     "NHL",
-    49,
-    "51%",
+    54,
+    "50%",
     "59%",
     "61%"
    ],
    [
     "College football",
-    19,
-    "68%",
-    "79%",
-    "63%"
+    21,
+    "71%",
+    "81%",
+    "67%"
    ],
    [
     "NFL",
@@ -245,18 +249,32 @@
     "53%"
    ],
    [
+    "College men's hockey",
+    17,
+    "65%",
+    "65%",
+    "47%"
+   ],
+   [
     "Premier League",
-    14,
-    "79%",
+    15,
+    "80%",
     "93%",
-    "29%"
+    "33%"
+   ],
+   [
+    "College women's hockey",
+    9,
+    "78%",
+    "78%",
+    "33%"
    ],
    [
     "All leagues",
-    479,
-    "70%",
-    "74%",
-    "61%"
+    541,
+    "71%",
+    "75%",
+    "60%"
    ]
   ]
  },
@@ -343,6 +361,48 @@
    "note": "Named in the spec. Checked and working, no key, at most one request every five seconds. Used to see which rugby and cricket leagues have dates ahead, and to check NBA finals. It has schedules and scores but no team or player statistics. Its odds and predictions are thrown away on arrival. Terms: personal and non-commercial, raw feed not republished."
   },
   {
+   "name": "Retrosheet game logs",
+   "url": "https://www.retrosheet.org",
+   "used": true,
+   "note": "MLB games 2012 to 2026: line scores, starters, lineups, umpires. The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org."
+  },
+  {
+   "name": "TennisMyLife match files",
+   "url": "https://github.com/Tennismylife/TML-Database",
+   "used": true,
+   "note": "Men’s and women’s match statistics, newest seasons, and the daily file for coming matches. Raw rows are not republished."
+  },
+  {
+   "name": "Tennis match archive built by Jeff Sackmann, kept on GitHub by Aneeshers",
+   "url": "https://github.com/JeffSackmann",
+   "used": true,
+   "note": "Older seasons, used to learn. CC BY-NC-SA 4.0: credit, no selling."
+  },
+  {
+   "name": "MoneyPuck shot files",
+   "url": "https://moneypuck.com/data.htm",
+   "used": true,
+   "note": "Every NHL shot with its expected goal value, credit MoneyPuck.com. Chance quality is MoneyPuck’s own number, not one made here."
+  },
+  {
+   "name": "UFC fight records",
+   "url": "http://ufcstats.com",
+   "used": true,
+   "note": "Fight statistics from open files on GitHub. Any odds columns in them were dropped before reading."
+  },
+  {
+   "name": "OpenF1",
+   "url": "https://openf1.org",
+   "used": true,
+   "note": "Formula 1 results and sessions, free and keyless for past sessions."
+  },
+  {
+   "name": "ESPN golf scoreboard",
+   "url": "https://www.espn.com",
+   "used": true,
+   "note": "Round scores on five tours, 2023 to 2026, from the same public feed as the other scores."
+  },
+  {
    "name": "National Weather Service",
    "url": "https://api.weather.gov",
    "used": true,
@@ -390,6 +450,10 @@
   "Forecast 3.0 puts every stat both teams have into the margin and the total. Against the forecast it replaced, on later games neither had seen, its chances were better in ten of eleven leagues, clearly so (t of 2 or more) in six: NBA, both college basketball leagues and Bundesliga on the chances, NHL and college football on the margin. In the Premier League the stat weights did slightly worse, so the results rating stays in charge there.",
   "Missing players were tested again on far more seasons than before. The effect is now in use for the NBA, NHL (skaters and goalie), NFL (quarterback and other regulars), both college basketball leagues and the Premier League. The same sum also runs in 36 more soccer leagues on shared weights, better than the old chances on 6,579 later matches (t 5.9). In college hockey the stat weights did worse on 430 later games, so results stay in charge there and the stats only show what those results are made of. College football has no open injury list, so only quarterbacks that a named source says are out count.",
   "The engine behind this build has 459 checks of its own. On the afternoon of January 1, 457 passed. The other two compare with outside season files that are behind ours, so too few teams line up to check. Three others failed first and were fixed: the Any matchup tool read player ranges on an old scale, the NBA shot zones were a day behind, and one check named the older player model.",
+  "On January 1 a fault in the totals was found. Team ratings are measured from the league average at the start of a season, and scoring that rose all year was then counted twice. NBA totals leaned 1.7 points high this season and 3.3 last season. It is fixed in every predicted stat line too, and totals were rebuilt in four leagues where that was closer on later games: NBA (average miss 15.36 to 15.03, t 3.8), men’s college basketball (13.55 to 13.39, t 5.8), women’s (12.72 to 12.66, t 4.3) and NFL (10.57 to 10.52, t 2.6). NHL and college football did not pass and keep the old one. Margins did not change.",
+  "Small things: 347 small stats were counted play by play in six leagues and tested on top of the forecast. None added to the margin when settings had to be picked on earlier seasons. They are shown with how much of each one lasts, because most of the famous ones (close games, clutch shooting, red zone, third and short) mostly do not.",
+  "The same was tried for players in the NBA on 9,341 later player games: hot and cold shooting, the last four games, fouls drawn and where the defense gives up shots. None made the player numbers closer, so none is in them.",
+  "The Any two page covers 27 more sports and leagues. Each beat its simple guess on later contests it had not seen, and the test is printed on the page. The Big Bash and four other cricket leagues did not and are left out. So did a model of how many games a tennis match lasts.",
   "On December 31 more than ten new ideas were tried on later seasons they had not seen. One got in: in women’s college basketball, a team’s last five games against the forecast and its own home edge (29,824 games, better in all six seasons, t 2.9, and small: the average miss goes from 9.73 to 9.72). A stronger home edge in November also passed there (t 3.0). It has faded by late December, so it is not in yet. Everything else failed or did nothing, including player ratings built from eight seasons of box scores, and each is listed under “Tested and left out” on the Forecast tab.",
   "No public forecast is close to perfect. The scores of single games carry too much luck. Judge it by the Record page.",
   "Trials draw from the same forecast. 100 million of them settle the random error, not the error in the forecast itself, which is far larger.",

@@ -1,0 +1,12 @@
+// data/more/tennis.json: the next four days of tour singles matches from the public scoreboard. The page works out the chances from data/more/any.json.
+//   node js/pipeline/tennis.mjs
+import fs from 'node:fs'; import path from 'node:path';
+const OUT = path.resolve(import.meta.dirname, '../../data/more/tennis.json'), now = Date.now(), L = [], seen = new Set(); let failed = 0;
+// The feed does not name the surface. These are the events that are not on hard courts, by the words in their names; anything else is taken as hard unless the month says otherwise.
+const surface = (name, d) => { const m = d.getUTCMonth() + 1; if (/wimbledon|halle|queen|eastbourne|hertogenbosch|mallorca|stuttgart.*boss|nottingham|bad homburg|newport|berlin/i.test(name) && m >= 6 && m <= 7) return 2; if ((m >= 4 && m <= 5) || /roland|french open|gstaad|bastad|båstad|umag|kitzb|hamburg|buenos|rio open|santiago|cordoba|bucharest|houston|marrakech|geneva|lyon|rabat|palermo|prague|budapest|iasi/i.test(name)) return 1; return 0; };
+for (const tour of ['atp', 'wta']) for (let i = 0; i < 4; i++) {
+  const day = new Date(now + i * 864e5).toISOString().slice(0, 10).replaceAll('-', ''); let X; try { const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/tennis/${tour}/scoreboard?dates=${day}`); if (!r.ok) throw new Error(r.status); X = (await r.json()).events || []; } catch { failed++; continue; } await new Promise(r => setTimeout(r, 400));
+  for (const e of X) for (const g of e.groupings || []) { const want = tour === 'atp' ? "Men's Singles" : "Women's Singles"; if (g.grouping?.displayName !== want) continue; for (const c of g.competitions || []) { const P = c.competitors.map(z => z.athlete?.displayName), t = Date.parse(c.date); if (c.status.type.state !== 'pre' || t < now - 36e5 || t > now + 4 * 864e5 || P.length !== 2 || P.some(p => !p || p === 'TBD') || seen.has(c.id)) continue; seen.add(c.id); L.push({ tour, event: e.name, round: c.round?.displayName || '', at: new Date(t).toISOString(), a: P[0], b: P[1], surface: surface(e.name, new Date(t)), best: tour === 'atp' && e.major ? 5 : 3 }); } }
+}
+L.sort((a, b) => a.at.localeCompare(b.at)); if (failed === 8) { console.log('no scoreboard could be read, the old list stays'); process.exit(0); }
+fs.writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString().slice(0, 19) + '+00:00', label: 'OBSERVED', source: 'ESPN public scoreboard', matches: L })); console.log('tennis', L.length, 'matches', failed ? `${failed} days not read` : '');

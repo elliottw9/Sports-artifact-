@@ -167,12 +167,18 @@ footer{max-width:1040px;margin:auto;padding:18px var(--gut) 40px;border-top:1px 
 #main .ck{display:flex;gap:10px;align-items:center;font-size:1rem;color:var(--text)}#main .ck input{width:22px;min-height:22px;flex:none}#main .fx{font-family:var(--num);white-space:nowrap}
 .lr{padding:10px 0;border-top:1px solid var(--rule)}.lr>div{display:flex;justify-content:space-between;gap:12px;font-weight:600}.lr>div b{white-space:nowrap}.lr p{margin:3px 0 0;font-size:13px;overflow-wrap:anywhere}
 #main .fit td:first-child{white-space:normal;min-width:88px;max-width:32vw}
+#main .qt td,#main .qt th{text-align:right;padding:8px 6px}#main .qt td:first-child{text-align:left}
+#main .duo{width:100%;table-layout:fixed}#main .duo th{width:31%}#main .duo th:nth-child(2){width:38%}#main .duo th{font-size:.8125rem;overflow-wrap:normal}#main .duo td,#main .duo th{text-align:left;padding:9px 4px}#main .duo td:last-child,#main .duo th:last-child{text-align:right}#main .duo .mid{text-align:center;color:var(--soft);font-size:.875rem;line-height:1.3}#main .duo .win{font-weight:700}
+#main .st{display:grid;grid-template-columns:minmax(96px,1fr) 2fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}#main .st small,#main .mt small{display:block;color:var(--soft);font-size:.8125rem;line-height:1.35}#main .st .nums{display:flex;justify-content:flex-end;gap:14px;text-align:right}#main .st .nums b{font-size:1.15rem}#main .st .nums small{white-space:nowrap}#main .st{grid-template-columns:minmax(84px,1fr) auto}@media (max-width:430px){#main .st{grid-template-columns:1fr;gap:4px}#main .st .nums{justify-content:space-between;text-align:left;gap:6px}#main .st .nums small{white-space:normal}}
+#main .mt b{font-size:1rem;line-height:1.35}#main .mt{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule)}#main .mt>div:last-child{text-align:right;white-space:nowrap}
+#main .sm{border-bottom:1px solid var(--rule)}#main .sm summary{display:flex;justify-content:space-between;gap:14px;padding:11px 0;cursor:pointer;list-style:none}#main .sm summary::-webkit-details-marker{display:none}#main .sm summary small{display:block;font-size:.8125rem}#main .sm .v{display:flex;gap:14px;white-space:nowrap;text-align:right}#main .sm .v b{min-width:54px;font-weight:500}#main .sm .v .away,#main .sm .v .home{font-weight:700}
+#main .lt1{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--rule)}#main .lt1 b{white-space:nowrap}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div role="navigation" aria-label="Main">
-<a href="#/" data-nav="games">Games</a><a href="#/outlook" data-nav="outlook">Outlook</a><a href="#/record" data-nav="record">Record</a><a href="#/compare" data-nav="compare">Matchups</a><a href="#/players" data-nav="players">Players</a><a href="#/leagues" data-nav="leagues">Leagues</a><a href="#/status" data-nav="status">Proof</a>
+<a href="#/" data-nav="games">Games</a><a href="#/outlook" data-nav="outlook">Outlook</a><a href="#/record" data-nav="record">Record</a><a href="#/any" data-nav="compare">Any two</a><a href="#/players" data-nav="players">Players</a><a href="#/leagues" data-nav="leagues">Leagues</a><a href="#/status" data-nav="status">Proof</a>
 </div></header>
 <main id="main" tabindex="-1"><p>Loading the games.</p></main>
 <section id="desk" aria-live="polite" hidden><nav id="ng" hidden></nav><nav id="nv" hidden></nav><span id="cur" hidden></span><button id="rf" type="button" hidden>Refresh</button><div id="v"></div><div id="tip" hidden></div><dialog id="xp" aria-label="What this stat means"></dialog></section>

@@ -48,18 +48,52 @@ export const row = (meta, offenseSide, defenseSide) => {
 // matchup of one stat = (home offense + road defense) - (road offense + home defense), turned round when low is good, in normal differences, times its weight.
 export const forecastPieces = (m, home, away, { neutral = false, edge = null } = {}) => {
   if (!m?.teams?.[home] || !m.teams[away] || !m.base[home] || !m.base[away]) return null;
-  const [oh, dh] = m.teams[home], [oa, da] = m.teams[away], T = m.total, results = m.share * (m.base[home][0] - m.base[away][0]); let total = T.league + T.base + T.share * ((T.team[home] || 0) + (T.team[away] || 0)), told = 0;
+  const [oh, dh] = m.teams[home], [oa, da] = m.teams[away], T = m.total, results = m.share * (m.base[home][0] - m.base[away][0]); let total = T.league + T.base + T.share * ((T.team[home] || 0) + (T.team[away] || 0)), told = 0; if (!neutral && T.altitude?.[home]) total += T.altitude[home];
   const stats = m.stats.map((s, i) => { const x = oh[i] + da[i], y = oa[i] + dh[i], z = sign(s.good) ? sign(s.good) / s.spread : 0, u = m.share * s.c + s.w; told += z * (x - y) * m.share * s.c; if (s.wt) total += (s.wt * (x + y)) / s.us; return [z * x * u, -z * y * u, x, y]; });
   const at = neutral ? 0 : m.home + (edge === null ? 0 : edge - m.hfa), other = results - told, before = at + other + stats.reduce((t, s) => t + s[0] + s[1], 0), [kink, slope] = m.stretch || [0, 0], lopsided = slope * Math.max(Math.abs(before) - kink, 0) * Math.sign(before);
   const y = m.lately, lately = y ? { away_form: y.form[away] || 0, home_form: y.form[home] || 0, home_own: neutral ? 0 : y.own[home] || 0 } : null;
   return { home: at, other, lopsided, ...(y ? { lately } : {}), stats, margin: before + lopsided + (y ? lately.home_form - lately.away_form + lately.home_own : 0), total, errors: [m.base[away][1] * m.test.fac * (m.wide?.now || 1), m.base[home][1] * m.test.fac * (m.wide?.now || 1)] };
 };
+// ---------- the game called in advance
+// A box score before the game, built only from what each side is expected to do in this matchup. v: stat id -> expected value for one side. Counts come from the definitions of the rates, nothing is tuned to make them add up.
+export const boxLine = (sport, v) => {
+  if (sport === 'Basketball') {
+    if ([v.pace, v.tov, v.a3, v.p2, v.p3, v.ftr, v.ftp, v.orb].some(x => x === undefined)) return null;
+    const a3 = v.a3 / 100, fg = (1 - a3) * v.p2 / 100 + a3 * v.p3 / 100, to = v.pace * v.tov / 100, fga = (v.pace - to) / (1 + 0.44 * v.ftr / 100 - (v.orb / 100) * (1 - fg)), t3 = a3 * fga, m3 = t3 * v.p3 / 100, m2 = (fga - t3) * v.p2 / 100, fta = fga * v.ftr / 100, ftm = fta * v.ftp / 100;
+    return { poss: v.pace, fgm: m2 + m3, fga, m3, t3, ftm, fta, orb: (v.orb / 100) * (1 - fg) * fga, to, ast: v.ast === undefined ? null : (m2 + m3) * v.ast / 100, points: 2 * m2 + 3 * m3 + ftm };
+  }
+  if (sport === 'Football') {
+    if ([v.plays, v.ypp].some(x => x === undefined)) return null;
+    return { plays: v.plays, yards: v.plays * v.ypp, turnovers: v.to === undefined ? null : v.plays * v.to / 100 };
+  }
+  return null;
+};
+// Points by quarter: the league's usual split of a game's total and of its margin, applied to this forecast. split: [share of the total, share of the margin, home side's extra] for each part.
+export const byQuarter = (split, margin, total, neutral) => { let h = 0, a = 0; return split.map(([t, m, e]) => { const T = t * total, D = m * margin + (neutral ? 0 : e), H = (T + D) / 2, A = (T - D) / 2; h += H; a += A; return { home: H, away: A, homeTotal: h, awayTotal: a }; }); };
+// Small stats for one matchup. team: [season for, season against, adjusted offense, adjusted defense, games]; expected = league + offense + the other defense.
+export const smallRow = (s, i, mine, theirs) => { const o = mine[2][i], d = theirs[3][i]; if (o === null || d === null || o === undefined || d === undefined) return null; const sg = s.good || 1; return { expected: s.avg + o + d, own: mine[0][i], allows: theirs[1][i], off: (sg * o) / s.sd, def: (sg * d) / s.sd, z: (sg * (o + d)) / s.sd }; };
+export const placeOf = (teams, t, k, i, good) => { const v = teams[t]?.[k]?.[i]; if (v === null || v === undefined) return null; let n = 1; for (const q of Object.values(teams)) { const x = q[k][i]; if (x !== null && (good < 0 ? x < v : x > v)) n++; } return n; };
 export const totals = rows => rows.filter(r => r.counts).reduce((t, r) => ({
   count: t.count + 1, offense: t.offense + r.offenseShare, defense: t.defense + r.defenseShare, matchup: t.matchup + r.matchupShare, usual: t.usual + r.usualShare,
 }), { count: 0, offense: 0, defense: 0, matchup: 0, usual: 0 });
 
 // Percentages are pooled from makes and tries, never averaged as percentages.
 export const pooledRate = parts => { const n = parts.reduce((s, p) => s + p.tries, 0); return n > 0 ? parts.reduce((s, p) => s + p.made, 0) / n : null; };
+
+// ---------- any two sides, for sports without games on the desk. Every weight was learned on earlier seasons and is in data/more/any.json.
+export const logistic = x => 1 / (1 + Math.exp(-x));
+const dot = (w, x) => w.reduce((t, v, i) => t + v * x[i], 0);
+// One rating a team. gap = rating difference + home edge; the chance comes from gap and its size. Classes: 0 second side wins, 1 draw, 2 first side wins.
+export const ratedChance = (s, gap) => { const x = [gap / s.sc, Math.abs(gap) / s.sc]; if (s.c.length === 2) { const p = logistic(dot(s.W[0], x) + s.b[0]); return { first: p, draw: 0, second: 1 - p }; } const z = s.W.map((w, i) => Math.exp(dot(w, x) + s.b[i])), t = z.reduce((a, b) => a + b, 0), P = Object.fromEntries(s.c.map((c, i) => [c, z[i] / t])); return { first: P[2], draw: P[1], second: P[0] }; };
+// Baseball: home field + (bats − arms) of both teams + the two starters + regulars missing from each lineup. A starter's number is the runs he moves the margin against his own side.
+export const baseball = (s, home, away, { hs = 0, as = 0, ht = 0, at = 0, hm = 0, am = 0 } = {}) => { const margin = s.c0 + home[2] - away[2] + as - hs + s.miss * (am - hm), total = s.t0 + home[3] + away[3] + home[4] + ht + at; return { margin, total, home: logistic(s.a + s.b * margin) }; };
+// Tennis: [name, rating, hard, clay, grass, serve, return, points, age, matches]. base: usual share of points won on serve, by surface.
+export const tennisChance = (s, p, q, surface, bestOf, met = 0) => { const five = bestOf === 5 ? 1 : 0, elo = p[1] - q[1], on = p[2 + surface] - q[2 + surface], sa = s.base[surface] + p[5] - q[6], sb = s.base[surface] + q[5] - p[6], off = a => Math.abs(a - 25.5), x = [Math.log(p[7] + 20) - Math.log(q[7] + 20), elo, on, on * five, sa - sb, (sa - sb) * five, off(p[8]) - off(q[8]), 0, 0, met]; return { first: logistic(dot(s.w, x)), serve: [sa, sb], x }; };
+// how often the winner needs no extra set, by how likely that winner was. t: fitted curve for best of three or five
+export const straightSets = (t, p) => { const l = Math.log(p / (1 - p)), f = z => logistic(t[0] + t[1] * z + t[2] * z * z); return { firstStraight: p * f(l), firstLong: p * (1 - f(l)), secondStraight: (1 - p) * f(-l), secondLong: (1 - p) * (1 - f(-l)) }; };
+export const fightChance = (s, a, b) => { const x = s.cols.map((c, i) => (a[3 + i] === null || b[3 + i] === null ? 0 : a[3 + i] - b[3 + i])), of = (f, c) => f[3 + s.cols.indexOf(c)], d = `${a[1]}`, F = { fin: of(a, 'fin') + of(b, 'fin'), finl: of(a, 'finl') + of(b, 'finl'), five: 0, heavy: /heavy/.test(d) && !/light/.test(d) ? 1 : 0, lh: d === 'light heavyweight' ? 1 : 0, fly: ['flyweight', 'strawweight', 'bantamweight'].includes(d) ? 1 : 0, wom: /women/.test(d) ? 1 : 0, kd: of(a, 'kd') + of(b, 'kd'), sb: of(a, 'sb') + of(b, 'sb'), n: Math.min(Math.expm1(of(a, 'exp')), Math.expm1(of(b, 'exp'))) }; return { first: logistic(dot(s.w, x)), parts: s.cols.map((c, i) => [c, s.w[i] * x[i]]), early: five => logistic(s.finish.b + Object.entries(s.finish.w).reduce((t, [k, w]) => t + w * (k === 'five' ? +five : F[k]), 0)) }; };
+// Golf: level in strokes a round better than the field. sd: the usual spread of one player's round around his or her level
+export const golfChance = (s, a, b, rounds) => normalCdf(((a - b) * rounds) / (s.sd * Math.sqrt(2 * rounds)));
 
 // ---------- the matchup model
 // value = league average + home court + offense + defense + noise, solved for every team at once.

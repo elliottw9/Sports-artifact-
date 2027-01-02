@@ -1,6 +1,6 @@
 # Sources
 
-Status of every source, checked December 31, 2026. Free sources only. A site that disallows automated reading is left alone.
+Status of every source, checked January 1, 2027. Free sources only. A site that disallows automated reading is left alone.
 
 | Source | Status | Notes |
 |---|---|---|
@@ -12,6 +12,13 @@ Status of every source, checked December 31, 2026. Free sources only. A site tha
 | [nflverse](https://github.com/nflverse/nflverse-data) | Used | NFL play-by-play, rosters, snaps, charting. Open release files, CC BY 4.0. |
 | [open-matchday](https://github.com/oladeeayo/open-matchday) | Used | Named in the spec. Checked and working: 134 league folders read. Used for schedules, season averages and forecasts in 39 soccer leagues. Terms: non-commercial, credit required, no selling. Raw rows are not republished. Skipped inside it: rows from Soccerway and football-data.co.uk, plus odds and xG columns. |
 | [Live2Sport](https://live2sport.com/sports-api.php) | Used | Named in the spec. Checked and working, no key, at most one request every five seconds. Used to see which rugby and cricket leagues have dates ahead, and to check NBA finals. It has schedules and scores but no team or player statistics. Its odds and predictions are thrown away on arrival. Terms: personal and non-commercial, raw feed not republished. |
+| [Retrosheet game logs](https://www.retrosheet.org) | Used | MLB games 2012 to 2026: line scores, starters, lineups, umpires. The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org. |
+| [TennisMyLife match files](https://github.com/Tennismylife/TML-Database) | Used | Men’s and women’s match statistics, newest seasons, and the daily file for coming matches. Raw rows are not republished. |
+| [Tennis match archive built by Jeff Sackmann, kept on GitHub by Aneeshers](https://github.com/JeffSackmann) | Used | Older seasons, used to learn. CC BY-NC-SA 4.0: credit, no selling. |
+| [MoneyPuck shot files](https://moneypuck.com/data.htm) | Used | Every NHL shot with its expected goal value, credit MoneyPuck.com. Chance quality is MoneyPuck’s own number, not one made here. |
+| [UFC fight records](http://ufcstats.com) | Used | Fight statistics from open files on GitHub. Any odds columns in them were dropped before reading. |
+| [OpenF1](https://openf1.org) | Used | Formula 1 results and sessions, free and keyless for past sessions. |
+| [ESPN golf scoreboard](https://www.espn.com) | Used | Round scores on five tours, 2023 to 2026, from the same public feed as the other scores. |
 | [National Weather Service](https://api.weather.gov) | Used | Stadium weather for outdoor football. |
 | NCAA and league box scores | Used | College hockey, lacrosse and small-college season totals, each named in its league file. |
 | [Premier League fantasy feed](https://fantasy.premierleague.com) | Used | Premier League injuries. |

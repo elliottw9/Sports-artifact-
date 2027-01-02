@@ -1,6 +1,6 @@
 # Proof
 
-Made 2027-01-01T18:57:17+00:00 by `check.py`. The test results, comparisons and records are what that run counted.
+Made 2027-01-02T04:55:28+00:00 by `check.py`. The test results, comparisons and records are what that run counted.
 
 ## Tests
 
@@ -9,6 +9,7 @@ Made 2027-01-01T18:57:17+00:00 by `check.py`. The test results, comparisons and 
 - Page files, js/tests/ui.test.js: 9 passed, 0 failed
 - Board, What if, Outlook and Record, js/tests/board.test.js: 8 passed, 0 failed
 - Trial engine, js/tests/trials.test.js, js/tests/trials.test.js: 9 passed, 0 failed
+- Called in advance, small things and Any two, js/tests/call.test.js: 10 passed, 0 failed
 - New games, js/tests/slate.test.js: 1 passed, 0 failed
 
 ## Checks between sources
@@ -22,18 +23,20 @@ Made 2027-01-01T18:57:17+00:00 by `check.py`. The test results, comparisons and 
 
 ## Record
 
-Finished games from December 24 to December 31, each forecast saved before the start. These are small samples.
+Finished games from December 24 to January 1, each forecast saved before the start. These are small samples.
 
 | League | Games | Matchup total | Forecast | Home team |
 |---|---|---|---|---|
-| College women's basketball | 169 | 73% | 76% | 60% |
-| College men's basketball | 149 | 74% | 77% | 66% |
-| NBA | 53 | 72% | 75% | 58% |
-| NHL | 49 | 51% | 59% | 61% |
-| College football | 19 | 68% | 79% | 63% |
+| College women's basketball | 187 | 74% | 77% | 58% |
+| College men's basketball | 161 | 74% | 77% | 67% |
+| NBA | 58 | 72% | 76% | 57% |
+| NHL | 54 | 50% | 59% | 61% |
+| College football | 21 | 71% | 81% | 67% |
 | NFL | 17 | 65% | 76% | 53% |
-| Premier League | 14 | 79% | 93% | 29% |
-| All leagues | 479 | 70% | 74% | 61% |
+| College men's hockey | 17 | 65% | 65% | 47% |
+| Premier League | 15 | 80% | 93% | 33% |
+| College women's hockey | 9 | 78% | 78% | 33% |
+| All leagues | 541 | 71% | 75% | 60% |
 
 Smaller soccer leagues use a goals model solved in this site’s own JavaScript. On 3,352 later matches it picked the right result 50% of the time, against 46% for always taking the home team. Its error was 1.017, against 1.066 for the league’s usual home, draw and away rates.
 
@@ -43,6 +46,10 @@ Smaller soccer leagues use a goals model solved in this site’s own JavaScript.
 - Forecast 3.0 puts every stat both teams have into the margin and the total. Against the forecast it replaced, on later games neither had seen, its chances were better in ten of eleven leagues, clearly so (t of 2 or more) in six: NBA, both college basketball leagues and Bundesliga on the chances, NHL and college football on the margin. In the Premier League the stat weights did slightly worse, so the results rating stays in charge there.
 - Missing players were tested again on far more seasons than before. The effect is now in use for the NBA, NHL (skaters and goalie), NFL (quarterback and other regulars), both college basketball leagues and the Premier League. The same sum also runs in 36 more soccer leagues on shared weights, better than the old chances on 6,579 later matches (t 5.9). In college hockey the stat weights did worse on 430 later games, so results stay in charge there and the stats only show what those results are made of. College football has no open injury list, so only quarterbacks that a named source says are out count.
 - The engine behind this build has 459 checks of its own. On the afternoon of January 1, 457 passed. The other two compare with outside season files that are behind ours, so too few teams line up to check. Three others failed first and were fixed: the Any matchup tool read player ranges on an old scale, the NBA shot zones were a day behind, and one check named the older player model.
+- On January 1 a fault in the totals was found. Team ratings are measured from the league average at the start of a season, and scoring that rose all year was then counted twice. NBA totals leaned 1.7 points high this season and 3.3 last season. It is fixed in every predicted stat line too, and totals were rebuilt in four leagues where that was closer on later games: NBA (average miss 15.36 to 15.03, t 3.8), men’s college basketball (13.55 to 13.39, t 5.8), women’s (12.72 to 12.66, t 4.3) and NFL (10.57 to 10.52, t 2.6). NHL and college football did not pass and keep the old one. Margins did not change.
+- Small things: 347 small stats were counted play by play in six leagues and tested on top of the forecast. None added to the margin when settings had to be picked on earlier seasons. They are shown with how much of each one lasts, because most of the famous ones (close games, clutch shooting, red zone, third and short) mostly do not.
+- The same was tried for players in the NBA on 9,341 later player games: hot and cold shooting, the last four games, fouls drawn and where the defense gives up shots. None made the player numbers closer, so none is in them.
+- The Any two page covers 27 more sports and leagues. Each beat its simple guess on later contests it had not seen, and the test is printed on the page. The Big Bash and four other cricket leagues did not and are left out. So did a model of how many games a tennis match lasts.
 - On December 31 more than ten new ideas were tried on later seasons they had not seen. One got in: in women’s college basketball, a team’s last five games against the forecast and its own home edge (29,824 games, better in all six seasons, t 2.9, and small: the average miss goes from 9.73 to 9.72). A stronger home edge in November also passed there (t 3.0). It has faded by late December, so it is not in yet. Everything else failed or did nothing, including player ratings built from eight seasons of box scores, and each is listed under “Tested and left out” on the Forecast tab.
 - No public forecast is close to perfect. The scores of single games carry too much luck. Judge it by the Record page.
 - Trials draw from the same forecast. 100 million of them settle the random error, not the error in the forecast itself, which is far larger.
