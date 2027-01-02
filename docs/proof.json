@@ -162,7 +162,7 @@
    ]
   }
  ],
- "generated": "2027-01-02T04:55:28+00:00",
+ "generated": "2027-01-02T09:12:12+00:00",
  "tests": {
   "summary": "Run with: node --test js/tests/",
   "sets": [
@@ -188,7 +188,7 @@
    },
    {
     "name": "Called in advance, small things and Any two, js/tests/call.test.js",
-    "result": "10 passed, 0 failed"
+    "result": "11 passed, 0 failed"
    },
    {
     "name": "New games, js/tests/slate.test.js",
@@ -222,10 +222,10 @@
    ],
    [
     "NBA",
-    58,
-    "72%",
+    59,
+    "73%",
     "76%",
-    "57%"
+    "56%"
    ],
    [
     "NHL",
@@ -271,18 +271,18 @@
    ],
    [
     "All leagues",
-    541,
+    542,
     "71%",
     "75%",
     "60%"
    ]
   ]
  },
- "soccer": "Smaller soccer leagues use a goals model solved in this site’s own JavaScript. On 3,352 later matches it picked the right result 50% of the time, against 46% for always taking the home team. Its error was 1.017, against 1.066 for the league’s usual home, draw and away rates.",
+ "soccer": "Smaller soccer leagues use a goals model solved in this site’s own JavaScript. On 3,359 later matches it picked the right result 50% of the time, against 46% for always taking the home team. Its error was 1.017, against 1.067 for the league’s usual home, draw and away rates.",
  "checks": [
   {
    "name": "Copied numbers against the engine’s own files",
-   "result": "358,324 numbers in 966 games compared, 0 differ.",
+   "result": "359,758 numbers in 995 games compared, 0 differ.",
    "ok": true
   },
   {
@@ -297,12 +297,12 @@
   },
   {
    "name": "Forecasts against the engine’s own files",
-   "result": "966 forecasts worked out again, 0 differ.",
+   "result": "995 forecasts worked out again, 0 differ.",
    "ok": true
   },
   {
    "name": "Matchup totals, worked out again from the raw files",
-   "result": "1,932 sides added up a second way, 0 differ.",
+   "result": "1,990 sides added up a second way, 0 differ.",
    "ok": true
   },
   {
@@ -449,10 +449,13 @@
   "On GitHub, scores and some injury reports are read about every half hour, and smaller soccer leagues and new games once a day. Season statistics and player projections change only when the full build is run. Nothing here is live.",
   "Forecast 3.0 puts every stat both teams have into the margin and the total. Against the forecast it replaced, on later games neither had seen, its chances were better in ten of eleven leagues, clearly so (t of 2 or more) in six: NBA, both college basketball leagues and Bundesliga on the chances, NHL and college football on the margin. In the Premier League the stat weights did slightly worse, so the results rating stays in charge there.",
   "Missing players were tested again on far more seasons than before. The effect is now in use for the NBA, NHL (skaters and goalie), NFL (quarterback and other regulars), both college basketball leagues and the Premier League. The same sum also runs in 36 more soccer leagues on shared weights, better than the old chances on 6,579 later matches (t 5.9). In college hockey the stat weights did worse on 430 later games, so results stay in charge there and the stats only show what those results are made of. College football has no open injury list, so only quarterbacks that a named source says are out count.",
-  "The engine behind this build has 459 checks of its own. On the afternoon of January 1, 457 passed. The other two compare with outside season files that are behind ours, so too few teams line up to check. Three others failed first and were fixed: the Any matchup tool read player ranges on an old scale, the NBA shot zones were a day behind, and one check named the older player model.",
+  "The engine behind this build has 459 checks of its own. Early on January 2, 457 passed. The other two compare with outside season files that are behind ours, so too few teams line up to check. Fixed on the way: in the smaller leagues a few margins pointed one way while the chances pointed the other, and the Any matchup files were a day old.",
   "On January 1 a fault in the totals was found. Team ratings are measured from the league average at the start of a season, and scoring that rose all year was then counted twice. NBA totals leaned 1.7 points high this season and 3.3 last season. It is fixed in every predicted stat line too, and totals were rebuilt in four leagues where that was closer on later games: NBA (average miss 15.36 to 15.03, t 3.8), men’s college basketball (13.55 to 13.39, t 5.8), women’s (12.72 to 12.66, t 4.3) and NFL (10.57 to 10.52, t 2.6). NHL and college football did not pass and keep the old one. Margins did not change.",
-  "Small things: 347 small stats were counted play by play in six leagues and tested on top of the forecast. None added to the margin when settings had to be picked on earlier seasons. They are shown with how much of each one lasts, because most of the famous ones (close games, clutch shooting, red zone, third and short) mostly do not.",
+  "Small things: 347 small stats were counted play by play in six leagues and tested on top of the forecast. None added to the margin when settings had to be picked on earlier seasons. They are shown with how much of each one lasts, because most of the famous ones (close games, clutch shooting, red zone, third and short) mostly do not. Another 49 are counted in the five big soccer leagues from every pass, tackle and throw-in. Those files cover this season only, so they are shown and not tested in the forecast.",
   "The same was tried for players in the NBA on 9,341 later player games: hot and cold shooting, the last four games, fouls drawn and where the defense gives up shots. None made the player numbers closer, so none is in them.",
+  "Fifty-nine odd spots were checked too: bowls, short weeks, second meetings, exam week, students away for the winter, the days after a break. Only scoring late in a season held up, in the NBA playoffs and in March on neutral college floors. It is in the total and switches on by itself when those games come.",
+  "College bowl games used to be dated as week 1 in the player files, so they counted as the oldest games. They now carry their real day.",
+  "Bowl teams lose players to the draft and the transfer portal. Only a quarterback out moves the margin, because only that was tested. Others reported out are named on the Forecast tab and left out of the player lines.",
   "The Any two page covers 27 more sports and leagues. Each beat its simple guess on later contests it had not seen, and the test is printed on the page. The Big Bash and four other cricket leagues did not and are left out. So did a model of how many games a tennis match lasts.",
   "On December 31 more than ten new ideas were tried on later seasons they had not seen. One got in: in women’s college basketball, a team’s last five games against the forecast and its own home edge (29,824 games, better in all six seasons, t 2.9, and small: the average miss goes from 9.73 to 9.72). A stronger home edge in November also passed there (t 3.0). It has faded by late December, so it is not in yet. Everything else failed or did nothing, including player ratings built from eight seasons of box scores, and each is listed under “Tested and left out” on the Forecast tab.",
   "No public forecast is close to perfect. The scores of single games carry too much luck. Judge it by the Record page.",
