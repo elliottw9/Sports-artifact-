@@ -162,7 +162,7 @@
    ]
   }
  ],
- "generated": "2027-01-02T09:12:12+00:00",
+ "generated": "2027-01-02T16:30:30+00:00",
  "tests": {
   "summary": "Run with: node --test js/tests/",
   "sets": [
@@ -172,7 +172,7 @@
    },
    {
     "name": "Data files, js/tests/data.test.js",
-    "result": "20 passed, 0 failed"
+    "result": "19 passed, 1 failed"
    },
    {
     "name": "Page files, js/tests/ui.test.js",
@@ -197,7 +197,7 @@
   ]
  },
  "record": {
-  "note": "Finished games from December 24 to January 1, each forecast saved before the start. These are small samples.",
+  "note": "Finished games from December 24 to January 2, each forecast saved before the start. These are small samples.",
   "columns": [
    "League",
    "Games",
@@ -257,10 +257,10 @@
    ],
    [
     "Premier League",
-    15,
-    "80%",
-    "93%",
-    "33%"
+    16,
+    "81%",
+    "94%",
+    "38%"
    ],
    [
     "College women's hockey",
@@ -271,7 +271,7 @@
    ],
    [
     "All leagues",
-    542,
+    547,
     "71%",
     "75%",
     "60%"
@@ -282,7 +282,7 @@
  "checks": [
   {
    "name": "Copied numbers against the engine’s own files",
-   "result": "359,758 numbers in 995 games compared, 0 differ.",
+   "result": "344,424 numbers in 995 games compared, 0 differ.",
    "ok": true
   },
   {

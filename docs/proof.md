@@ -1,11 +1,11 @@
 # Proof
 
-Made 2027-01-02T09:12:12+00:00 by `check.py`. The test results, comparisons and records are what that run counted.
+Made 2027-01-02T16:30:30+00:00 by `check.py`. The test results, comparisons and records are what that run counted.
 
 ## Tests
 
 - Math, js/tests/math.test.js: 17 passed, 0 failed
-- Data files, js/tests/data.test.js: 20 passed, 0 failed
+- Data files, js/tests/data.test.js: 19 passed, 1 failed
 - Page files, js/tests/ui.test.js: 9 passed, 0 failed
 - Board, What if, Outlook and Record, js/tests/board.test.js: 8 passed, 0 failed
 - Trial engine, js/tests/trials.test.js, js/tests/trials.test.js: 9 passed, 0 failed
@@ -14,7 +14,7 @@ Made 2027-01-02T09:12:12+00:00 by `check.py`. The test results, comparisons and 
 
 ## Checks between sources
 
-- **Copied numbers against the engine’s own files.** 359,758 numbers in 995 games compared, 0 differ.
+- **Copied numbers against the engine’s own files.** 344,424 numbers in 995 games compared, 0 differ.
 - **Soccer goals per match, open-matchday against the engine’s own files.** 96 of 96 teams in the five big leagues have the same goals average in both.
 - **NBA final scores of December 28, Live2Sport against player box scores.** 4 of 4 finals add up to the same score from the players’ points.
 - **Forecasts against the engine’s own files.** 995 forecasts worked out again, 0 differ.
@@ -23,7 +23,7 @@ Made 2027-01-02T09:12:12+00:00 by `check.py`. The test results, comparisons and 
 
 ## Record
 
-Finished games from December 24 to January 1, each forecast saved before the start. These are small samples.
+Finished games from December 24 to January 2, each forecast saved before the start. These are small samples.
 
 | League | Games | Matchup total | Forecast | Home team |
 |---|---|---|---|---|
@@ -34,9 +34,9 @@ Finished games from December 24 to January 1, each forecast saved before the sta
 | College football | 21 | 71% | 81% | 67% |
 | NFL | 17 | 65% | 76% | 53% |
 | College men's hockey | 17 | 65% | 65% | 47% |
-| Premier League | 15 | 80% | 93% | 33% |
+| Premier League | 16 | 81% | 94% | 38% |
 | College women's hockey | 9 | 78% | 78% | 33% |
-| All leagues | 542 | 71% | 75% | 60% |
+| All leagues | 547 | 71% | 75% | 60% |
 
 Smaller soccer leagues use a goals model solved in this site’s own JavaScript. On 3,359 later matches it picked the right result 50% of the time, against 46% for always taking the home team. Its error was 1.017, against 1.067 for the league’s usual home, draw and away rates.
 
