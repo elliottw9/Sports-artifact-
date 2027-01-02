@@ -82,6 +82,7 @@ It writes `docs/changelog/<date>-<file>.bak` and never overwrites one.
 - Expected = league average + home court + offense + defense, solved for all teams together. Fewer games means more pull toward average. College teams are pulled toward their conference.
 - Forecast margin = home + every stat's matchup times its weight + past results no stat explains + lopsided step + rest + missing players. Weights are learned on earlier seasons with all stats in at once and graded on later ones. No weight may point the wrong way. A league whose stat weights do clearly worse than results keeps the results rating (`mode: "results"`).
 - A missing-player effect moves a forecast only after passing on several seasons. "Did not play last game" is what the box score shows, not an injury claim. A college quarterback counts only when a named source says he is out, and the line says "press report, not confirmed".
+- `rest_on_total`, `wind_on_total` and `late_on_total` (NBA playoffs, March on a neutral college floor) sit on top of the summed total in a game's `pieces`. `slate.mjs` does not add them, the next full build does.
 - Style stats get no color and are never added.
 - Team ratings are centered on the league as it is now. Never leave league-wide change inside them, or it is counted twice. `js/tests/call.test.js` checks it.
 - A small stat is shown with the share of it that lasts. It enters a forecast only if it helps later seasons with its settings picked on earlier ones. So far none has.
